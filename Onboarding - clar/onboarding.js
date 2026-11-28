@@ -1,5 +1,4 @@
 document.addEventListener("DOMContentLoaded", () => {
-  // OTP: auto-advance saat mengetik, backspace kembali ke kotak sebelumnya
   document.querySelectorAll(".inputCode").forEach((row) => {
     const boxes = [...row.querySelectorAll("input")];
 
