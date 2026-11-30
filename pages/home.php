@@ -30,7 +30,7 @@ try {
   <link rel="stylesheet" href="../css/home.css">
 </head>
 <body class="br-home">
-  <div class="app-shell">
+  <div class="br-layout">
 
     <?php render_sidebar('home'); ?>
 
@@ -43,18 +43,15 @@ try {
           <p>Halo, <strong><?= e($userName) ?></strong>! Jual - Beli - Baca - Bagi</p>
         </div>
         <div class="br-banner-image">
-          <img src="../img/kucing2.webp" alt="Maskot BookRescue">
+          <img src="../img/kucing2.webp" alt="Cat sitting on books">
         </div>
       </section>
 
       <!-- Quick Links -->
-      <section class="br-quick">
+      <section class="br-quick" style="margin-top:28px;">
         <div class="quick-links">
           <a class="quick-card" href="beli-buku.php">
-            <i class="fa-solid fa-cart-shopping"></i><span>Beli Buku</span>
-          </a>
-          <a class="quick-card" href="jual-buku.php">
-            <i class="fa-solid fa-tag"></i><span>Jual Buku</span>
+            <i class="fa-solid fa-tag"></i><span>Beli Buku</span>
           </a>
           <a class="quick-card" href="filter-buku.php">
             <i class="fa-solid fa-filter"></i><span>Filter Buku</span>
@@ -63,43 +60,36 @@ try {
             <i class="fa-regular fa-comments"></i><span>Forum</span>
           </a>
           <a class="quick-card" href="inbox.php">
-            <i class="fa-regular fa-bell"></i><span>Notifications</span>
+            <i class="fa-regular fa-bell"></i><span>Inbox</span>
           </a>
         </div>
       </section>
 
       <!-- Penawaran Terbaru -->
       <section class="br-offers">
-        <div class="br-section-header">
-          <h2>Penawaran Terbaru</h2>
-          <a class="br-see-all" href="beli-buku.php">Lihat Semua <i class="fa-solid fa-arrow-right"></i></a>
-        </div>
+        <h2>Penawaran Terbaru</h2>
         <div class="br-book-container">
           <?php if (empty($books)): ?>
-            <p style="color:#888;text-align:center;padding:32px;grid-column:1/-1;">Belum ada buku tersedia.</p>
+            <p style="color:#888;text-align:center;padding:32px;">Belum ada buku tersedia.</p>
           <?php endif; ?>
           <?php foreach ($books as $book): ?>
           <article class="br-book-card">
-            <button class="br-bookmark" type="button" aria-label="Simpan <?= e($book['judul']) ?>" onclick="toggleBookmark(event, this, <?= (int)$book['id_buku'] ?>)">
+            <button class="br-bookmark" type="button" aria-label="Simpan">
               <i class="fa-regular fa-bookmark"></i>
             </button>
             <div class="br-book-cover">
               <img src="../<?= e($book['foto1'] ?: 'img/404.webp') ?>" alt="<?= e($book['judul']) ?>">
             </div>
             <div class="br-book-info">
-              <h3><?= e($book['judul']) ?></h3>
-              <p class="br-author"><?= e($book['penulis']) ?></p>
+              <h3><?= e($book['judul']) ?><br>(<?= e($book['penulis']) ?>)</h3>
               <p class="br-price"><?= rupiah($book['harga']) ?>,00</p>
-              <div class="br-meta-row">
-                <?php if ($book['kondisi'] === 'baru' || $book['kondisi'] === 'Bekas-Baik'): ?>
-                  <span class="br-condition new"><?= e($book['kondisi'] === 'baru' ? 'Masih Baru' : 'Bekas-Baik') ?></span>
-                <?php else: ?>
-                  <span class="br-condition used"><?= e($book['kondisi']) ?></span>
-                <?php endif; ?>
-                <span class="br-rating-tag"><i class="fa-solid fa-star"></i> <?= e($book['rating']) ?></span>
-              </div>
+              <?php if ($book['kondisi'] === 'baru' || $book['kondisi'] === 'Bekas-Baik'): ?>
+                <span class="br-condition new"><?= e($book['kondisi'] === 'baru' ? 'Masih Baru' : 'Bekas-Baik') ?></span>
+              <?php else: ?>
+                <span class="br-condition used"><?= e($book['kondisi']) ?></span>
+              <?php endif; ?>
             </div>
-            <a class="br-book-link" href="beli-bukusatuan.php?id=<?= (int)$book['id_buku'] ?>" aria-label="Lihat detail <?= e($book['judul']) ?>"></a>
+            <a class="br-book-link" href="beli-bukusatuan.php?id=<?= (int)$book['id_buku'] ?>" aria-label="Lihat detail"></a>
           </article>
           <?php endforeach; ?>
         </div>
@@ -109,15 +99,15 @@ try {
   </div>
 
   <script>
-    function toggleBookmark(event, btn, bookId) {
-      event.preventDefault();
-      event.stopPropagation();
-      const saved = btn.classList.toggle('is-saved');
-      btn.setAttribute('aria-pressed', String(saved));
-      const icon = btn.querySelector('i');
-      icon.classList.toggle('fa-regular', !saved);
-      icon.classList.toggle('fa-solid', saved);
-    }
+    document.querySelectorAll('.br-bookmark').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const saved = btn.classList.toggle('is-saved');
+        btn.setAttribute('aria-pressed', String(saved));
+        const icon = btn.querySelector('i');
+        icon.classList.toggle('fa-regular', !saved);
+        icon.classList.toggle('fa-solid', saved);
+      });
+    });
   </script>
 </body>
 </html>

@@ -10,7 +10,7 @@ $name    = $_POST['name']          ?? '';
 $email   = $_POST['email']         ?? '';
 $phone   = $_POST['phoneNumSignup'] ?? '';
 
-if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $action = $_POST['action'] ?? '';
     $name   = trim($name);
     $email  = trim($email);

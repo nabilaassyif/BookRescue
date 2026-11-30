@@ -59,15 +59,9 @@ $statusMap = [
 
     <main class="page">
       <div class="page-header">
-        <a class="back-btn" href="home.php" aria-label="Kembali ke Home"><i class="fa-solid fa-arrow-left"></i></a>
+        <a class="back-btn" href="profile.php" aria-label="Kembali"><i class="fa-solid fa-arrow-left"></i></a>
         <h1>Riwayat Transaksi</h1>
       </div>
-
-      <?php $flash = flash_get(); if ($flash): ?>
-        <div style="padding:12px 18px;border-radius:12px;background:#DFF8ED;color:#00965C;border:1px solid #A3E9C8;margin-bottom:20px;font-size:13px;font-weight:700;">
-          <i class="fa-solid fa-circle-check" style="margin-right:6px;"></i> <?= e($flash['msg']) ?>
-        </div>
-      <?php endif; ?>
 
       <div class="tab-row">
         <button id="allTab" class="rtab active" type="button" onclick="showTab('all')">Semua Transaksi</button>

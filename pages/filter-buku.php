@@ -75,7 +75,6 @@ function kategoriRadio(string $name, array $opsi, string $dipilih): void
     <?php render_sidebar('jualbeli'); ?>
 
     <main class="main">
-      <a class="back-link" href="beli-buku.php"><i class="fa-solid fa-arrow-left"></i> Kembali ke Beli Buku</a>
       <h1>Filter Buku</h1>
 
       <form class="filter" method="get" action="filter-buku.php">
