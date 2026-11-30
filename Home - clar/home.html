@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BookRescue | Home</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="br-home">
+  <div class="br-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="brand-row">
+        <a class="brand" href="../Onboarding - clar/index.html" style="text-decoration:none;">
+          <img src="img/kucing.png" alt="BookRescue Logo">
+          <span>BookRescue</span>
+        </a>
+        <button class="menu-toggle" type="button" aria-label="Buka menu">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+
+      <div class="sidebar-search">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <span>Search</span>
+      </div>
+
+      <nav class="nav-list">
+        <a class="nav-link active" href="home.html" aria-current="page">
+          <i class="fa-solid fa-house"></i><span>Home</span>
+        </a>
+        <a class="nav-link" href="../Daftar Forum - ilen/forum.html">
+          <i class="fa-regular fa-comments"></i><span>Forum</span>
+        </a>
+        <a class="nav-link" href="../Beli Buku - cath/beli-buku.html">
+          <i class="fa-solid fa-tag"></i><span>Jual / Beli</span>
+        </a>
+        <a class="nav-link notifications" href="../Inbox - nabila/inbox.html">
+          <span class="nav-label">
+            <i class="fa-regular fa-bell"></i><span>Notifications</span>
+          </span>
+          <span class="notification-count">12</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-spacer"></div>
+
+      <nav class="bottom-nav">
+        <a class="nav-link" href="#">
+          <i class="fa-regular fa-circle-question"></i><span>Support</span>
+        </a>
+        <a class="nav-link" href="#">
+          <i class="fa-solid fa-gear"></i><span>Settings</span>
+        </a>
+      </nav>
+
+      <a class="profile-card" href="../Profil - vania/profile.html" style="text-decoration:none;">
+        <div class="profile-avatar">
+          <i class="fa-solid fa-user"></i>
+          <span class="online-dot"></span>
+        </div>
+        <div class="profile-info">
+          <div class="profile-name" id="sidebar-name">Anonymous</div>
+          <div class="profile-email" id="sidebar-email">anonymous@gmail.com</div>
+        </div>
+        <i class="fa-solid fa-chevron-right" style="color:#7185a5;font-size:11px;"></i>
+      </a>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="br-main">
+
+      <!-- Welcome Banner -->
+      <section class="br-banner">
+        <div class="br-banner-text">
+          <h1>Buku bagus<br>tak harus baru</h1>
+          <p id="banner-greeting">Selamat datang kembali!</p>
+        </div>
+        <div class="br-banner-image">
+          <img src="img/kucing2.png" alt="Maskot BookRescue">
+        </div>
+      </section>
+
+      <!-- Penawaran Terbaru -->
+      <section class="br-offers">
+        <h2>Penawaran Terbaru</h2>
+        <div class="br-book-container">
+
+          <article class="br-book-card">
+            <button class="br-bookmark" type="button" aria-label="Simpan Biologi">
+              <i class="fa-regular fa-bookmark"></i>
+            </button>
+            <a href="../Buku Satuan - cath/beli-bukusatuan.html" style="text-decoration:none;color:inherit;">
+              <div class="br-book-cover">
+                <img src="img/sampulbukubiologi.jpe" alt="Biologi SMA 12">
+              </div>
+              <div class="br-book-info">
+                <h3>Biologi SMA 12<br>(Kurikulum Merdeka)</h3>
+                <p class="br-price">Rp 75.000,00</p>
+                <span class="br-condition new">Masih Baru</span>
+              </div>
+            </a>
+          </article>
+
+          <article class="br-book-card">
+            <button class="br-bookmark" type="button" aria-label="Simpan Serial Bumi">
+              <i class="fa-regular fa-bookmark"></i>
+            </button>
+            <a href="../Buku Satuan - cath/beli-bukusatuan.html" style="text-decoration:none;color:inherit;">
+              <div class="br-book-cover">
+                <img src="img/sampulbukukbumi.jpg" alt="Serial Bumi">
+              </div>
+              <div class="br-book-info">
+                <h3>Serial Bumi<br>(Tere Liye)</h3>
+                <p class="br-price">Rp 105.000,00</p>
+                <span class="br-condition new">Masih Baru</span>
+              </div>
+            </a>
+          </article>
+
+          <article class="br-book-card">
+            <button class="br-bookmark" type="button" aria-label="Simpan Laskar Pelangi">
+              <i class="fa-regular fa-bookmark"></i>
+            </button>
+            <a href="../Buku Satuan - cath/beli-bukusatuan.html" style="text-decoration:none;color:inherit;">
+              <div class="br-book-cover">
+                <img src="img/sampulbukulaskar.jpg" alt="Laskar Pelangi">
+              </div>
+              <div class="br-book-info">
+                <h3>Laskar Pelangi<br>(Andrea Hirata)</h3>
+                <p class="br-price">Rp 65.000,00</p>
+                <span class="br-condition used">Bekas-Baik</span>
+              </div>
+            </a>
+          </article>
+
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    // Ambil data sesi dari sessionStorage yang disimpan onboarding.js
+    (function () {
+      try {
+        const session = JSON.parse(sessionStorage.getItem("bookrescue_session") || "null");
+        if (session) {
+          const name  = session.name  || "Anonymous";
+          const email = session.email || "anonymous@gmail.com";
+
+          // Sidebar profile
+          document.getElementById("sidebar-name").textContent  = name;
+          document.getElementById("sidebar-email").textContent = email;
+
+          // Banner greeting
+          const firstName = name.split(" ")[0];
+          document.getElementById("banner-greeting").textContent =
+            "Halo, " + firstName + "! Selamat datang kembali \uD83D\uDC4B";
+        }
+      } catch (_) { /* jika sessionStorage tidak tersedia, tampilkan default */ }
+    })();
+
+    // Bookmark toggle
+    document.querySelectorAll(".br-bookmark").forEach(function (btn) {
+      btn.addEventListener("click", function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        const saved = btn.classList.toggle("is-saved");
+        const icon = btn.querySelector("i");
+        icon.classList.toggle("fa-regular", !saved);
+        icon.classList.toggle("fa-solid",   saved);
+        icon.style.color = saved ? "#2F80ED" : "";
+      });
+    });
+  </script>
+</body>
+</html>
