@@ -38,7 +38,7 @@
 
           <div class="verificationSection">
             <label class="verificationLabel">Kode Verifikasi</label>
-            <p class="exp">Masukkan kode 5 digit yang telah dikirim ke nomormu.</p>
+            <p class="exp">Masukkan kode 5 digit yang telah dikirim ke nomormu. Kode berlaku 5 menit.</p>
             <div class="inputCode" aria-label="Kode verifikasi 5 digit">
               <input aria-label="Digit 1" inputmode="numeric" maxlength="1" required>
               <input aria-label="Digit 2" inputmode="numeric" maxlength="1" required>
@@ -47,7 +47,7 @@
               <input aria-label="Digit 5" inputmode="numeric" maxlength="1" required>
             </div>
             <p class="verifyLine">
-              Tidak menerima kode? <a href="#" onclick="return false;">Kirim Ulang Kode</a>
+              Tidak menerima kode? <button type="button" class="link-button" data-send-code>Kirim Ulang Kode</button>
             </p>
           </div>
 

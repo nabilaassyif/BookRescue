@@ -25,12 +25,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             if (!$found) {
                 $error = 'Nomor telepon belum terdaftar. Silakan Sign Up terlebih dahulu.';
             } else {
-                $otp = str_pad((string)rand(0, 99999), 5, '0', STR_PAD_LEFT);
-                $_SESSION['signin_otp']     = $otp;
-                $_SESSION['signin_phone']   = $phone;
-                $_SESSION['signin_user_id'] = $found['id'];
-                $_SESSION['signin_name']    = $found['nama'];
-                $success = "Kode login terkirim ke $phone! (Simulasi SMS: <strong>$otp</strong>)";
+                $otp = str_pad((string) random_int(0, 99999), 5, '0', STR_PAD_LEFT);
+                $_SESSION['signin_otp']      = $otp;
+                $_SESSION['signin_phone']    = $phone;
+                $_SESSION['signin_user_id']  = $found['id'];
+                $_SESSION['signin_name']     = $found['nama'];
+                $_SESSION['signin_otp_exp']  = time() + 300;
+                $_SESSION['signin_attempts'] = 0;
+                $success = "Kode login terkirim ke $phone. Berlaku 5 menit. (Simulasi SMS: <strong>$otp</strong>)";
             }
         }
     }
@@ -45,8 +47,17 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $error = "Silakan klik 'Kirim kode' terlebih dahulu.";
         } elseif ($phone !== ($_SESSION['signin_phone'] ?? '')) {
             $error = 'Nomor telepon tidak sesuai dengan nomor yang meminta kode.';
+        } elseif (time() > (int) ($_SESSION['signin_otp_exp'] ?? 0)) {
+            unset($_SESSION['signin_otp']);
+            $error = 'Kode kedaluwarsa. Silakan kirim ulang kode.';
         } elseif (strlen($enteredCode) !== 5 || $enteredCode !== $_SESSION['signin_otp']) {
-            $error = 'Kode verifikasi 5 digit salah.';
+            $_SESSION['signin_attempts'] = (int) ($_SESSION['signin_attempts'] ?? 0) + 1;
+            if ($_SESSION['signin_attempts'] >= 5) {
+                unset($_SESSION['signin_otp']);
+                $error = 'Terlalu banyak percobaan. Silakan kirim ulang kode.';
+            } else {
+                $error = 'Kode verifikasi 5 digit salah.';
+            }
         } else {
             $_SESSION['user_id']   = $_SESSION['signin_user_id'];
             $_SESSION['user_name'] = $_SESSION['signin_name'];
@@ -98,7 +109,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
           <div class="verificationSection">
             <label class="verificationLabel">Kode Verifikasi</label>
-            <p class="exp">Masukkan kode 5 digit yang telah dikirim ke nomormu.</p>
+            <p class="exp">Masukkan kode 5 digit yang telah dikirim ke nomormu. Kode berlaku 5 menit.</p>
             <div class="inputCode" aria-label="Kode verifikasi 5 digit">
               <input name="code[]" aria-label="Digit 1" inputmode="numeric" maxlength="1">
               <input name="code[]" aria-label="Digit 2" inputmode="numeric" maxlength="1">

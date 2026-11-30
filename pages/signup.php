@@ -23,10 +23,18 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         } elseif (!preg_match('/^08[0-9]{8,11}$/', $phone)) {
             $error = 'Format nomor telepon tidak valid (harus diawali 08 dan 10–13 digit).';
         } else {
-            $otp = str_pad((string)rand(0, 99999), 5, '0', STR_PAD_LEFT);
-            $_SESSION['signup_otp']   = $otp;
-            $_SESSION['signup_phone'] = $phone;
-            $success = "Kode verifikasi terkirim ke $phone! (Simulasi SMS: <strong>$otp</strong>)";
+            $st = db()->prepare('SELECT id FROM users WHERE no_telp = ?');
+            $st->execute([$phone]);
+            if ($st->fetch()) {
+                $error = 'Nomor telepon sudah terdaftar. Silakan Sign In.';
+            } else {
+            $otp = str_pad((string) random_int(0, 99999), 5, '0', STR_PAD_LEFT);
+            $_SESSION['signup_otp']      = $otp;
+            $_SESSION['signup_phone']    = $phone;
+            $_SESSION['signup_otp_exp']  = time() + 300;
+            $_SESSION['signup_attempts'] = 0;
+            $success = "Kode verifikasi terkirim ke $phone. Berlaku 5 menit. (Simulasi SMS: <strong>$otp</strong>)";
+            }
         }
     }
 
@@ -45,28 +53,45 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $error = "Silakan klik 'Kirim kode' terlebih dahulu.";
         } elseif ($phone !== ($_SESSION['signup_phone'] ?? '')) {
             $error = 'Nomor telepon berubah. Silakan kirim ulang kode ke nomor baru.';
-        } elseif (strlen($enteredCode) !== 5 || $enteredCode !== $_SESSION['signup_otp']) {
-            $error = 'Kode verifikasi 5 digit salah atau belum lengkap.';
-        } else {
-            // Simpan ke database
-            try {
-                $st = db()->prepare('INSERT INTO users (nama, email, no_telp, joined) VALUES (?, ?, ?, ?)');
-                $st->execute([$name, $email, $phone, date('j F Y')]);
-                $newId = (int) db()->lastInsertId();
-            } catch (\Exception $e) {
-                // Jika email sudah ada, cari user lama
-                $st = db()->prepare('SELECT id FROM users WHERE email = ?');
-                $st->execute([$email]);
-                $newId = (int) ($st->fetchColumn() ?: 1);
-            }
-
-            $_SESSION['user_id']        = $newId;
-            $_SESSION['user_name']      = $name;
-            $_SESSION['registered_user'] = ['name' => $name, 'email' => $email, 'phone' => $phone];
+        } elseif (time() > (int) ($_SESSION['signup_otp_exp'] ?? 0)) {
             unset($_SESSION['signup_otp']);
+            $error = 'Kode kedaluwarsa. Silakan kirim ulang kode.';
+        } elseif (strlen($enteredCode) !== 5 || $enteredCode !== $_SESSION['signup_otp']) {
+            $_SESSION['signup_attempts'] = (int) ($_SESSION['signup_attempts'] ?? 0) + 1;
+            if ($_SESSION['signup_attempts'] >= 5) {
+                unset($_SESSION['signup_otp']);
+                $error = 'Terlalu banyak percobaan. Silakan kirim ulang kode.';
+            } else {
+                $error = 'Kode verifikasi 5 digit salah atau belum lengkap.';
+            }
+        } else {
+            $dup = db()->prepare('SELECT email, no_telp FROM users WHERE email = ? OR no_telp = ?');
+            $dup->execute([$email, $phone]);
+            $existing = $dup->fetch();
+            if ($existing) {
+                $error = ($existing['email'] === $email)
+                    ? 'Email sudah terdaftar. Silakan Sign In.'
+                    : 'Nomor telepon sudah terdaftar. Silakan Sign In.';
+            } else {
+                try {
+                    $st = db()->prepare('INSERT INTO users (nama, email, no_telp, joined) VALUES (?, ?, ?, ?)');
+                    $st->execute([$name, $email, $phone, date('j F Y')]);
+                    $newId = (int) db()->lastInsertId();
+                } catch (\Exception $e) {
+                    $error = 'Pendaftaran gagal. Email atau nomor mungkin sudah terdaftar.';
+                    $newId = 0;
+                }
 
-            header('Location: home.php');
-            exit;
+                if ($newId > 0) {
+                    $_SESSION['user_id']         = $newId;
+                    $_SESSION['user_name']       = $name;
+                    $_SESSION['registered_user'] = ['name' => $name, 'email' => $email, 'phone' => $phone];
+                    unset($_SESSION['signup_otp']);
+
+                    header('Location: home.php');
+                    exit;
+                }
+            }
         }
     }
 }
@@ -114,7 +139,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
           <div class="verificationSection">
             <label class="verificationLabel">Kode Verifikasi</label>
-            <p class="exp">Masukkan kode 5 digit yang telah dikirim ke nomormu.</p>
+            <p class="exp">Masukkan kode 5 digit yang telah dikirim ke nomormu. Kode berlaku 5 menit.</p>
             <div class="inputCode" aria-label="Kode verifikasi 5 digit">
               <input name="code[]" aria-label="Digit 1" inputmode="numeric" maxlength="1">
               <input name="code[]" aria-label="Digit 2" inputmode="numeric" maxlength="1">
