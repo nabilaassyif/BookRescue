@@ -8,7 +8,7 @@ $error   = '';
 $success = '';
 $phone   = $_POST['phone'] ?? '';
 
-if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
     $action = $_POST['action'] ?? '';
     $phone  = trim($phone);
 

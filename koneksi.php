@@ -49,6 +49,8 @@ try {
     }
 }
 
+$conn = $pdo;
+
 // Inisialisasi Tabel & Data Awal secara otomatis jika belum ada
 $isSqlite = ($pdo->getAttribute(PDO::ATTR_DRIVER_NAME) === 'sqlite');
 

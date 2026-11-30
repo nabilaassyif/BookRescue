@@ -121,6 +121,17 @@ function _init_tables(PDO $pdo): void
         lokasi " . ($isSqlite ? 'TEXT' : 'VARCHAR(100)') . " DEFAULT '',
         jarak_km " . ($isSqlite ? 'REAL' : 'DECIMAL(5,1)') . " DEFAULT 0,
         foto1 " . ($isSqlite ? 'TEXT' : 'VARCHAR(255)') . " DEFAULT '',
+        foto2 " . ($isSqlite ? 'TEXT' : 'VARCHAR(255)') . " DEFAULT '',
+        foto3 " . ($isSqlite ? 'TEXT' : 'VARCHAR(255)') . " DEFAULT '',
+        created_at " . ($isSqlite ? 'DATETIME' : 'DATETIME') . " DEFAULT CURRENT_TIMESTAMP
+    )$IE;");
+
+    // ── buku_disimpan ───────────────────────────────────────
+    $pdo->exec("CREATE TABLE IF NOT EXISTS buku_disimpan (
+        id $AI,
+        user_id " . ($isSqlite ? 'INTEGER' : 'INT') . " DEFAULT 1,
+        id_buku " . ($isSqlite ? 'INTEGER' : 'INT') . " NOT NULL,
+        visitor_token " . ($isSqlite ? 'TEXT' : 'VARCHAR(100)') . " DEFAULT '',
         created_at " . ($isSqlite ? 'DATETIME' : 'DATETIME') . " DEFAULT CURRENT_TIMESTAMP
     )$IE;");
 
@@ -140,6 +151,10 @@ function _init_tables(PDO $pdo): void
     $pdo->exec("CREATE TABLE IF NOT EXISTS transaksi (
         id $AI,
         user_id " . ($isSqlite ? 'INTEGER' : 'INT') . " NOT NULL,
+        id_buku " . ($isSqlite ? 'INTEGER' : 'INT') . " DEFAULT 0,
+        nama_pembeli " . ($isSqlite ? 'TEXT' : 'VARCHAR(100)') . " DEFAULT '',
+        no_hp " . ($isSqlite ? 'TEXT' : 'VARCHAR(30)') . " DEFAULT '',
+        alamat TEXT DEFAULT '',
         judul " . ($isSqlite ? 'TEXT' : 'VARCHAR(255)') . " NOT NULL,
         subjudul " . ($isSqlite ? 'TEXT' : 'VARCHAR(255)') . " DEFAULT '',
         tipe " . ($isSqlite ? 'TEXT' : 'VARCHAR(50)') . " NOT NULL,
@@ -153,6 +168,35 @@ function _init_tables(PDO $pdo): void
         metode_pengiriman " . ($isSqlite ? 'TEXT' : 'VARCHAR(100)') . " DEFAULT 'JNE Regular',
         no_resi " . ($isSqlite ? 'TEXT' : 'VARCHAR(100)') . " DEFAULT 'BR-8829102491'
     )$IE;");
+
+    // Migrasi kolom tambahan otomatis jika belum ada di tabel lama
+    try {
+        $cols = $pdo->query($isSqlite ? "PRAGMA table_info(transaksi)" : "SHOW COLUMNS FROM transaksi")->fetchAll();
+        $colNames = array_column($cols, $isSqlite ? 'name' : 'Field');
+        if (!in_array('id_buku', $colNames, true)) {
+            $pdo->exec("ALTER TABLE transaksi ADD COLUMN id_buku " . ($isSqlite ? 'INTEGER DEFAULT 0' : 'INT DEFAULT 0'));
+        }
+        if (!in_array('nama_pembeli', $colNames, true)) {
+            $pdo->exec("ALTER TABLE transaksi ADD COLUMN nama_pembeli " . ($isSqlite ? "TEXT DEFAULT ''" : "VARCHAR(100) DEFAULT ''"));
+        }
+        if (!in_array('no_hp', $colNames, true)) {
+            $pdo->exec("ALTER TABLE transaksi ADD COLUMN no_hp " . ($isSqlite ? "TEXT DEFAULT ''" : "VARCHAR(30) DEFAULT ''"));
+        }
+        if (!in_array('alamat', $colNames, true)) {
+            $pdo->exec("ALTER TABLE transaksi ADD COLUMN alamat " . ($isSqlite ? "TEXT DEFAULT ''" : "TEXT DEFAULT ''"));
+        }
+    } catch (\Exception $e) {}
+
+    try {
+        $bCols = $pdo->query($isSqlite ? "PRAGMA table_info(buku)" : "SHOW COLUMNS FROM buku")->fetchAll();
+        $bColNames = array_column($bCols, $isSqlite ? 'name' : 'Field');
+        if (!in_array('foto2', $bColNames, true)) {
+            $pdo->exec("ALTER TABLE buku ADD COLUMN foto2 " . ($isSqlite ? "TEXT DEFAULT ''" : "VARCHAR(255) DEFAULT ''"));
+        }
+        if (!in_array('foto3', $bColNames, true)) {
+            $pdo->exec("ALTER TABLE buku ADD COLUMN foto3 " . ($isSqlite ? "TEXT DEFAULT ''" : "VARCHAR(255) DEFAULT ''"));
+        }
+    } catch (\Exception $e) {}
 
     // ── forum & chat ───────────────────────────────────────
     $pdo->exec("CREATE TABLE IF NOT EXISTS forum (
@@ -196,66 +240,76 @@ function _init_tables(PDO $pdo): void
 
 function _seed_data(PDO $pdo, bool $isSqlite): void
 {
-    if ((int)$pdo->query('SELECT COUNT(*) FROM users')->fetchColumn() > 0) return;
-
     // Users
-    $pdo->exec("INSERT INTO users (id, nama, email, no_telp, avatar_class, badge, quote, about, joined) VALUES
-        (1,'Nabila Assyifa','nabila@bookrescue.com','081234567890','rina','Penyelamat Buku',
-         'Buku adalah teman hidupku, mari biasakan diri dengan BookRescue!',
-         'Manusia yang hobi berbagi buku, menemukan cerita baru, dan menyebarkan manfaat lewat setiap bacaan.',
-         '6 September 2025'),
-        (2,'Aldi Pratama','aldi@gmail.com','082345678901','aldi','Pemburu Buku','','','1 Januari 2025'),
-        (3,'Rina Wijaya','rina@gmail.com','083456789012','rina','Kutu Buku','','','3 Maret 2025'),
-        (4,'Bima Santoso','bima@gmail.com','084567890123','bima','Kolektor Buku','','','5 Mei 2025'),
-        (5,'Maya Lestari','maya@gmail.com','085678901234','maya','Penyebar Buku','','','7 Juli 2025');
-    ");
+    if ((int)$pdo->query('SELECT COUNT(*) FROM users')->fetchColumn() === 0) {
+        $pdo->exec("INSERT INTO users (id, nama, email, no_telp, avatar_class, badge, quote, about, joined) VALUES
+            (1,'Nabila Assyifa','nabila@bookrescue.com','081234567890','rina','Penyelamat Buku',
+             'Buku adalah teman hidupku, mari biasakan diri dengan BookRescue!',
+             'Manusia yang hobi berbagi buku, menemukan cerita baru, dan menyebarkan manfaat lewat setiap bacaan.',
+             '6 September 2025'),
+            (2,'Aldi Pratama','aldi@gmail.com','082345678901','aldi','Pemburu Buku','','','1 Januari 2025'),
+            (3,'Rina Wijaya','rina@gmail.com','083456789012','rina','Kutu Buku','','','3 Maret 2025'),
+            (4,'Bima Santoso','bima@gmail.com','084567890123','bima','Kolektor Buku','','','5 Mei 2025'),
+            (5,'Maya Lestari','maya@gmail.com','085678901234','maya','Penyebar Buku','','','7 Juli 2025');
+        ");
+    }
 
     // Buku
-    $pdo->exec("INSERT INTO buku (judul,penulis,harga,kondisi,cover,status,genre,rating,jarak,ulasan,nama_penjual,member_sejak,deskripsi,harga_jual,harga_asli,kategori,lokasi,jarak_km,foto1) VALUES
-        ('Biologi SMA 12','Kurikulum Merdeka',75000,'Bekas-Baik','sampulbukubiologi.webp','Tersedia','Pelajaran',4.8,'2 km dari lokasi',45,'Rina Wijaya','Maret 2025','Buku Biologi SMA kelas 12 edisi kurikulum merdeka, kondisi masih sangat baik.',75000,120000,'pelajaran','Jakarta Selatan',2.3,'img/sampulbukubiologi.webp'),
-        ('Serial Bumi','Tere Liye',105000,'Bekas-Baik','sampulbukukbumi.webp','Tersedia','Novel',4.9,'3 km dari lokasi',67,'Bima Santoso','Mei 2025','Novel Serial Bumi karya Tere Liye, kondisi mulus seperti baru.',105000,180000,'novel','Depok',3.1,'img/sampulbukukbumi.webp'),
-        ('Laskar Pelangi','Andrea Hirata',65000,'Bekas-Baik','sampulbukulaskar.webp','Tersedia','Novel',4.7,'1 km dari lokasi',89,'Aldi Pratama','Januari 2025','Novel Laskar Pelangi karya Andrea Hirata edisi terbaru.',65000,95000,'novel','Bekasi',1.5,'img/sampulbukulaskar.webp'),
-        ('Fisika SMA 11','Kurikulum 2013',55000,'Bekas-Kurang','sampulbukufisika.webp','Tersedia','Pelajaran',4.3,'4 km dari lokasi',23,'Maya Lestari','Juli 2025','Buku Fisika SMA kelas 11, ada coretan tipis, masih layak pakai.',55000,90000,'pelajaran','Tangerang',4.2,'img/sampulbukufisika.webp'),
-        ('Matematika SMA 10','Kurikulum Merdeka',60000,'Bekas-Baik','sampulbukumat.webp','Tersedia','Pelajaran',4.6,'5 km dari lokasi',34,'Nabila Assyifa','September 2025','Buku Matematika SMA kelas 10 kurikulum merdeka, bersih tanpa coretan.',60000,100000,'pelajaran','Bogor',5.0,'img/sampulbukumat.webp'),
-        ('PKN Kelas 9','Kemendikbud',40000,'Bekas-Kurang','sampulbukupkn.webp','Tersedia','Pelajaran',4.0,'6 km dari lokasi',12,'Rina Wijaya','Maret 2025','Buku PKN kelas 9 ada sedikit bekas highlighter.',40000,65000,'pelajaran','Jakarta Utara',5.8,'img/sampulbukupkn.webp');
-    ");
+    if ((int)$pdo->query('SELECT COUNT(*) FROM buku')->fetchColumn() === 0) {
+        $pdo->exec("INSERT INTO buku (id_buku,judul,penulis,harga,kondisi,cover,status,genre,rating,jarak,ulasan,nama_penjual,member_sejak,deskripsi,harga_jual,harga_asli,kategori,lokasi,jarak_km,foto1) VALUES
+            (1,'Biologi SMA 12','Kurikulum Merdeka',75000,'Bekas-Baik','sampulbukubiologi.webp','Tersedia','Pelajaran',4.8,'2 km dari lokasi',45,'Rina Wijaya','Maret 2025','Buku Biologi SMA kelas 12 edisi kurikulum merdeka, kondisi masih sangat baik.',75000,120000,'pelajaran','Jakarta Selatan',2.3,'img/sampulbukubiologi.webp'),
+            (2,'Serial Bumi','Tere Liye',105000,'Bekas-Baik','sampulbukukbumi.webp','Tersedia','Novel',4.9,'3 km dari lokasi',67,'Bima Santoso','Mei 2025','Novel Serial Bumi karya Tere Liye, kondisi mulus seperti baru.',105000,180000,'novel','Depok',3.1,'img/sampulbukukbumi.webp'),
+            (3,'Laskar Pelangi','Andrea Hirata',65000,'Bekas-Baik','sampulbukulaskar.webp','Tersedia','Novel',4.7,'1 km dari lokasi',89,'Aldi Pratama','Januari 2025','Novel Laskar Pelangi karya Andrea Hirata edisi terbaru.',65000,95000,'novel','Bekasi',1.5,'img/sampulbukulaskar.webp'),
+            (4,'Fisika SMA 11','Kurikulum 2013',55000,'Bekas-Kurang','sampulbukufisika.webp','Tersedia','Pelajaran',4.3,'4 km dari lokasi',23,'Maya Lestari','Juli 2025','Buku Fisika SMA kelas 11, ada coretan tipis, masih layak pakai.',55000,90000,'pelajaran','Tangerang',4.2,'img/sampulbukufisika.webp'),
+            (5,'Matematika SMA 10','Kurikulum Merdeka',60000,'Bekas-Baik','sampulbukumat.webp','Tersedia','Pelajaran',4.6,'5 km dari lokasi',34,'Nabila Assyifa','September 2025','Buku Matematika SMA kelas 10 kurikulum merdeka, bersih tanpa coretan.',60000,100000,'pelajaran','Bogor',5.0,'img/sampulbukumat.webp'),
+            (6,'PKN Kelas 9','Kemendikbud',40000,'Bekas-Kurang','sampulbukupkn.webp','Tersedia','Pelajaran',4.0,'6 km dari lokasi',12,'Rina Wijaya','Maret 2025','Buku PKN kelas 9 ada sedikit bekas highlighter.',40000,65000,'pelajaran','Jakarta Utara',5.8,'img/sampulbukupkn.webp');
+        ");
+    }
 
     // Notifikasi
-    $now = date('Y-m-d H:i:s');
-    $st = $pdo->prepare("INSERT INTO notifikasi (user_id,judul,deskripsi,icon,warna,dibaca,dibuat_pada) VALUES (?,?,?,?,?,?,?)");
-    $st->execute([1,'Buku Baru Tersedia di Komunitas','Buku Struktur Data edisi 2023 baru saja dibagikan oleh anggota forum.','fa-solid fa-share-nodes','blue',0,$now]);
-    $st->execute([1,'Pesanan Buku Fisika Berhasil','Pembayaran transaksi #BR-7712 telah berhasil diverifikasi.','fa-solid fa-cart-shopping','orange',0,date('Y-m-d H:i:s',strtotime('-2 hours'))]);
-    $st->execute([1,'Buku Telah Dikirim','Penjual telah mengirimkan buku Laskar Pelangi melalui kurir JNE.','fa-solid fa-box','green',0,date('Y-m-d H:i:s',strtotime('-1 day'))]);
-    $st->execute([1,'Promo Donasi Buku','Dapatkan badge penyelamat buku dengan mendonasikan minimal 2 buku bulan ini.','fa-solid fa-tags','purple',1,date('Y-m-d H:i:s',strtotime('-3 days'))]);
-    $st->execute([1,'Pesan Baru di Forum Teknik','Aldi membalas di utas diskusi Buku Kuliah Teknik.','fa-solid fa-message','blue',1,date('Y-m-d H:i:s',strtotime('-5 days'))]);
+    if ((int)$pdo->query('SELECT COUNT(*) FROM notifikasi')->fetchColumn() === 0) {
+        $now = date('Y-m-d H:i:s');
+        $st = $pdo->prepare("INSERT INTO notifikasi (user_id,judul,deskripsi,icon,warna,dibaca,dibuat_pada) VALUES (?,?,?,?,?,?,?)");
+        $st->execute([1,'Buku Baru Tersedia di Komunitas','Buku Struktur Data edisi 2023 baru saja dibagikan oleh anggota forum.','fa-solid fa-share-nodes','blue',0,$now]);
+        $st->execute([1,'Pesanan Buku Fisika Berhasil','Pembayaran transaksi #BR-7712 telah berhasil diverifikasi.','fa-solid fa-cart-shopping','orange',0,date('Y-m-d H:i:s',strtotime('-2 hours'))]);
+        $st->execute([1,'Buku Telah Dikirim','Penjual telah mengirimkan buku Laskar Pelangi melalui kurir JNE.','fa-solid fa-box','green',0,date('Y-m-d H:i:s',strtotime('-1 day'))]);
+        $st->execute([1,'Promo Donasi Buku','Dapatkan badge penyelamat buku dengan mendonasikan minimal 2 buku bulan ini.','fa-solid fa-tags','purple',1,date('Y-m-d H:i:s',strtotime('-3 days'))]);
+        $st->execute([1,'Pesan Baru di Forum Teknik','Aldi membalas di utas diskusi Buku Kuliah Teknik.','fa-solid fa-message','blue',1,date('Y-m-d H:i:s',strtotime('-5 days'))]);
+    }
 
     // Transaksi
-    $st = $pdo->prepare("INSERT INTO transaksi (user_id,judul,subjudul,tipe,status,harga,tanggal,cover_class,cover_text,cover_image,metode_pembayaran,metode_pengiriman,no_resi) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)");
-    $st->execute([1,'Biologi SMA 12','(Kurikulum Merdeka)','buy','completed',75000,'2025-09-12 14:32:00','tx-cover-biologi','','img/sampulbukubiologi.webp','Transfer Bank BCA','JNE Regular','BR-8829102491']);
-    $st->execute([1,'Dilan 1990 Edisi Revisi','','buy','completed',85000,'2025-09-08 10:15:00','tx-cover-dilan',"DILAN\n1990\nFidi Baiq",'','GoPay','SiCepat Ekspres','BR-8829102492']);
-    $st->execute([1,'Laskar Pelangi','(Andrea Hirata)','sell','completed',65000,'2025-09-05 16:20:00','tx-cover-laskar',"LASKAR\nPELANGI",'img/sampulbukulaskar.webp','Saldo BookRescue','J&T Express','BR-8829102493']);
-    $st->execute([1,'Filosofi Teras','','donation','processing',0,'2025-09-02 09:45:00','tx-cover-filosofi',"FILOSOFI\nTERAS",'','Donasi Bebas Biaya','Kurir Relawan','BR-8829102494']);
-    $st->execute([1,'Bumi Manusia','(Pramoedya Ananta Toer)','buy','cancelled',55000,'2025-08-28 11:05:00','tx-cover-bumi',"BUMI\nMANUSIA",'','Transfer Bank Mandiri','JNE Regular','BR-8829102495']);
+    if ((int)$pdo->query('SELECT COUNT(*) FROM transaksi')->fetchColumn() === 0) {
+        $st = $pdo->prepare("INSERT INTO transaksi (user_id,judul,subjudul,tipe,status,harga,tanggal,cover_class,cover_text,cover_image,metode_pembayaran,metode_pengiriman,no_resi) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)");
+        $st->execute([1,'Biologi SMA 12','(Kurikulum Merdeka)','buy','completed',75000,'2025-09-12 14:32:00','tx-cover-biologi','','img/sampulbukubiologi.webp','Transfer Bank BCA','JNE Regular','BR-8829102491']);
+        $st->execute([1,'Dilan 1990 Edisi Revisi','','buy','completed',85000,'2025-09-08 10:15:00','tx-cover-dilan',"DILAN\n1990\nFidi Baiq",'','GoPay','SiCepat Ekspres','BR-8829102492']);
+        $st->execute([1,'Laskar Pelangi','(Andrea Hirata)','sell','completed',65000,'2025-09-05 16:20:00','tx-cover-laskar',"LASKAR\nPELANGI",'img/sampulbukulaskar.webp','Saldo BookRescue','J&T Express','BR-8829102493']);
+        $st->execute([1,'Filosofi Teras','','donation','processing',0,'2025-09-02 09:45:00','tx-cover-filosofi',"FILOSOFI\nTERAS",'','Donasi Bebas Biaya','Kurir Relawan','BR-8829102494']);
+        $st->execute([1,'Bumi Manusia','(Pramoedya Ananta Toer)','buy','cancelled',55000,'2025-08-28 11:05:00','tx-cover-bumi',"BUMI\nMANUSIA",'','Transfer Bank Mandiri','JNE Regular','BR-8829102495']);
+    }
 
     // Forum + anggota + pesan
-    $pdo->prepare("INSERT INTO forum (id,nama,deskripsi,dibuat_oleh,dibuat_pada) VALUES (1,?,?,1,?)")
-        ->execute(['Buku Kuliah Teknik','Diskusi seputar buku kuliah teknik, berbagi file, tanya jawab, dan info seputar perkuliahan.','2025-09-01 08:00:00']);
-    $pdo->exec("INSERT INTO forum_anggota (forum_id,user_id,peran) VALUES (1,1,'admin'),(1,2,'anggota'),(1,3,'anggota'),(1,4,'anggota'),(1,5,'anggota');");
-    $st = $pdo->prepare("INSERT INTO forum_pesan (forum_id,user_id,pesan,dibuat_pada) VALUES (?,?,?,?)");
-    $st->execute([1,3,'Halo semua! Ada yang punya PDF buku Struktur Data dan Algoritma edisi terbaru?',date('Y-m-d 09:12:00')]);
-    $st->execute([1,1,'Aku punya kak, versi tahun 2023. Mau dikirim lewat Google Drive?',date('Y-m-d 09:15:00')]);
-    $st->execute([1,4,'Boleh banget! Makasih banyak yaa 🙏',date('Y-m-d 09:17:00')]);
-    $st->execute([1,5,'Aku juga lagi nyari buku Kalkulus, kalau ada yang punya boleh share disini yaa',date('Y-m-d 09:20:00')]);
-    $st->execute([1,1,'Aku ada versi digitalnya, nanti aku upload di Google Drive. Link-nya aku share ya.',date('Y-m-d 09:24:00')]);
-    $st->execute([1,2,'Makasih banyak semua! Forum ini sangat membantu 🙌',date('Y-m-d 09:26:00')]);
+    if ((int)$pdo->query('SELECT COUNT(*) FROM forum')->fetchColumn() === 0) {
+        $pdo->prepare("INSERT INTO forum (id,nama,deskripsi,dibuat_oleh,dibuat_pada) VALUES (1,?,?,1,?)")
+            ->execute(['Buku Kuliah Teknik','Diskusi seputar buku kuliah teknik, berbagi file, tanya jawab, dan info seputar perkuliahan.','2025-09-01 08:00:00']);
+        $pdo->exec("INSERT INTO forum_anggota (forum_id,user_id,peran) VALUES (1,1,'admin'),(1,2,'anggota'),(1,3,'anggota'),(1,4,'anggota'),(1,5,'anggota');");
+        $st = $pdo->prepare("INSERT INTO forum_pesan (forum_id,user_id,pesan,dibuat_pada) VALUES (?,?,?,?)");
+        $st->execute([1,3,'Halo semua! Ada yang punya PDF buku Struktur Data dan Algoritma edisi terbaru?',date('Y-m-d 09:12:00')]);
+        $st->execute([1,1,'Aku punya kak, versi tahun 2023. Mau dikirim lewat Google Drive?',date('Y-m-d 09:15:00')]);
+        $st->execute([1,4,'Boleh banget! Makasih banyak yaa 🙏',date('Y-m-d 09:17:00')]);
+        $st->execute([1,5,'Aku juga lagi nyari buku Kalkulus, kalau ada yang punya boleh share disini yaa',date('Y-m-d 09:20:00')]);
+        $st->execute([1,1,'Aku ada versi digitalnya, nanti aku upload di Google Drive. Link-nya aku share ya.',date('Y-m-d 09:24:00')]);
+        $st->execute([1,2,'Makasih banyak semua! Forum ini sangat membantu 🙌',date('Y-m-d 09:26:00')]);
+    }
 
     // Thread forum
-    $pdo->prepare("INSERT INTO threads (tipe,judul,ikon,pengirim,pesan_terakhir,waktu,unread) VALUES (?,?,?,?,?,?,?)")
-        ->execute(['diskusi','Buku Kuliah Teknik','blue','Nabila Assyifa','Aku ada versi digitalnya, nanti aku upload di Google Drive.',date('Y-m-d 09:24:00'),2]);
-    $pdo->prepare("INSERT INTO threads (tipe,judul,ikon,pengirim,pesan_terakhir,waktu,unread) VALUES (?,?,?,?,?,?,?)")
-        ->execute(['diskusi','Tips Beli Buku Bekas Berkualitas','orange','Aldi Pratama','Pastikan cek kondisi binding dan halaman depan ya!',date('Y-m-d H:i:s',strtotime('-2 days')),0]);
-    $pdo->prepare("INSERT INTO threads (tipe,judul,ikon,pengirim,pesan_terakhir,waktu,unread) VALUES (?,?,?,?,?,?,?)")
-        ->execute(['pesan','Laskar Pelangi - Andrea Hirata','purple','Rina Wijaya','Harga bisa nego nggak kak?',date('Y-m-d H:i:s',strtotime('-1 day')),1]);
+    if ((int)$pdo->query('SELECT COUNT(*) FROM threads')->fetchColumn() === 0) {
+        $pdo->prepare("INSERT INTO threads (tipe,judul,ikon,pengirim,pesan_terakhir,waktu,unread) VALUES (?,?,?,?,?,?,?)")
+            ->execute(['diskusi','Buku Kuliah Teknik','blue','Nabila Assyifa','Aku ada versi digitalnya, nanti aku upload di Google Drive.',date('Y-m-d 09:24:00'),2]);
+        $pdo->prepare("INSERT INTO threads (tipe,judul,ikon,pengirim,pesan_terakhir,waktu,unread) VALUES (?,?,?,?,?,?,?)")
+            ->execute(['diskusi','Tips Beli Buku Bekas Berkualitas','orange','Aldi Pratama','Pastikan cek kondisi binding dan halaman depan ya!',date('Y-m-d H:i:s',strtotime('-2 days')),0]);
+        $pdo->prepare("INSERT INTO threads (tipe,judul,ikon,pengirim,pesan_terakhir,waktu,unread) VALUES (?,?,?,?,?,?,?)")
+            ->execute(['pesan','Laskar Pelangi - Andrea Hirata','purple','Rina Wijaya','Harga bisa nego nggak kak?',date('Y-m-d H:i:s',strtotime('-1 day')),1]);
+    }
 }
 
 // ───────────────────────────────────────────────────────────

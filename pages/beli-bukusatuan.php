@@ -37,7 +37,9 @@ if (!$buku) {
   <?php render_sidebar('jualbeli'); ?>
 
   <main class="page">
-    <h1>Jual Beli Buku</h1>
+    <a class="back-link" href="beli-buku.php"><i class="fa-solid fa-arrow-left"></i> Kembali ke Daftar Buku</a>
+
+    <h1 style="font-family:'Nunito',sans-serif;font-size:26px;font-weight:800;color:#1765c0;margin:0 0 20px;">Detail Buku</h1>
 
     <section class="product-layout">
       <div class="cover-column">
@@ -56,7 +58,7 @@ if (!$buku) {
 
         <div class="price-row">
           <strong class="price">Rp <?= number_format($buku['harga'], 0, ',', '.') ?>,00</strong>
-          <span class="availability"><?= e($buku['status']) ?></span>
+          <span class="availability <?= $buku['status'] === 'Terjual' ? 'sold' : '' ?>"><?= e($buku['status'] ?: 'Tersedia') ?></span>
         </div>
 
         <div class="rating-row">
@@ -71,12 +73,12 @@ if (!$buku) {
         <div class="tags">
           <span class="tag genre"><?= e($buku['genre'] ?: 'Umum') ?></span>
           <span class="tag condition"><?= e($buku['kondisi']) ?></span>
-          <span class="tag distance"><?= e($buku['jarak'] ?: '-') ?></span>
+          <span class="tag distance"><i class="fa-solid fa-location-dot" style="margin-right:4px;"></i><?= e($buku['jarak'] ?: $buku['lokasi'] ?: 'Dekat kamu') ?></span>
         </div>
 
         <section class="description">
           <h3>Deskripsi</h3>
-          <p><?= nl2br(e($buku['deskripsi'] ?: 'Belum ada deskripsi buku.')) ?></p>
+          <p><?= nl2br(e($buku['deskripsi'] ?: 'Buku bekas berkualitas dalam kondisi terawat, siap dikirim dan dibaca kembali untuk menambah wawasan.')) ?></p>
         </section>
 
         <section class="seller-card">
@@ -85,17 +87,17 @@ if (!$buku) {
             <strong><?= e($buku['nama_penjual'] ?: 'Penjual') ?></strong>
             <span>Member sejak <?= e($buku['member_sejak'] ?: '-') ?></span>
           </div>
-          <a href="forum.php" class="chat-button"><i class="fa-regular fa-comments"></i> Chat Penjual</a>
+          <a href="chat-penjual.php?id=<?= (int)$buku['id_buku'] ?>" class="chat-button"><i class="fa-regular fa-comments"></i> Chat Penjual</a>
         </section>
 
         <div class="action-row">
           <button type="button" class="save-button" id="saveBook">
             <i class="fa-regular fa-bookmark"></i> Simpan Buku
           </button>
-          <div id="saveNotification" style="display:none;margin-top:10px;font-size:13px;color:#4967b5;">
-            Buku berhasil disimpan!
+          <a href="checkout.php?id=<?= (int)$buku['id_buku'] ?>" class="buy-button">Beli Sekarang <i class="fa-solid fa-arrow-right" style="margin-left:6px;"></i></a>
+          <div id="saveNotification" class="save-alert" style="display:none;margin-top:12px;">
+            <i class="fa-solid fa-check-circle"></i> Buku berhasil disimpan ke koleksi favorit!
           </div>
-          <a href="detail-transaksi-beli.php?id=<?= (int)$buku['id_buku'] ?>" class="buy-button">Beli Sekarang</a>
         </div>
       </div>
     </section>
@@ -104,8 +106,13 @@ if (!$buku) {
 
 <script>
   document.getElementById('saveBook').addEventListener('click', function() {
-    document.getElementById('saveNotification').style.display = 'block';
-    this.innerHTML = '<i class="fa-solid fa-bookmark"></i> Tersimpan';
+    const notif = document.getElementById('saveNotification');
+    notif.style.display = 'flex';
+    this.classList.add('is-saved');
+    this.innerHTML = '<i class="fa-solid fa-bookmark"></i> Buku Tersimpan';
+    setTimeout(() => {
+      notif.style.display = 'none';
+    }, 4000);
   });
 </script>
 </body>

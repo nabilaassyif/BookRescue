@@ -34,7 +34,7 @@ try {
 
       <div class="mode-tabs">
         <a class="mode-tab active" href="beli-buku.php" aria-current="page">Beli Buku</a>
-        <a class="mode-tab" href="filter-buku.php">Filter Buku</a>
+        <a class="mode-tab" href="jual-buku.php">Jual Buku</a>
       </div>
 
       <label class="search-box">

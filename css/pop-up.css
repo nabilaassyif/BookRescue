@@ -1,0 +1,135 @@
+/* ============================================================
+   BookRescue — Pop-Up Notification Modal Stylesheet
+   ============================================================ */
+
+.popup-overlay {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(20, 35, 63, 0.45);
+  backdrop-filter: blur(4px);
+  z-index: 1000;
+  opacity: 1;
+  transition: opacity 0.25s ease;
+}
+
+.popup-overlay.hidden {
+  display: none;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.popup {
+  width: 100%;
+  max-width: 460px;
+  padding: 36px 32px 32px;
+  text-align: center;
+  background: #ffffff;
+  border-radius: 20px;
+  box-shadow: 0 16px 40px rgba(20, 35, 63, 0.2);
+  border: 1.5px solid #E2E9F8;
+  animation: popup-scale 0.25s ease-out;
+  position: relative;
+}
+
+@keyframes popup-scale {
+  from { opacity: 0; transform: translateY(16px) scale(0.95); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.popup-img {
+  width: 160px;
+  max-width: 60%;
+  height: auto;
+  margin: 0 auto 16px;
+  display: block;
+}
+
+.popup h2 {
+  font-family: 'Nunito', sans-serif;
+  font-size: 22px;
+  font-weight: 800;
+  color: #1765C0;
+  margin: 0 0 8px;
+  line-height: 1.3;
+}
+
+.popup p {
+  font-size: 13px;
+  color: #596780;
+  line-height: 1.5;
+  margin: 0 0 24px;
+}
+
+.popup-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.btn-popup-primary {
+  width: 100%;
+  height: 46px;
+  border-radius: 999px;
+  background: #2F80ED;
+  color: #ffffff;
+  border: none;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(47, 128, 237, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  transition: all 0.2s;
+}
+
+.btn-popup-primary:hover {
+  background: #1E63C9;
+}
+
+.btn-popup-secondary {
+  width: 100%;
+  height: 40px;
+  border-radius: 999px;
+  background: transparent;
+  color: #7C8BA1;
+  border: none;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: color 0.15s;
+}
+
+.btn-popup-secondary:hover {
+  color: #1B2A41;
+}
+
+.popup-close-x {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #F0F6FF;
+  border: none;
+  color: #7C8BA1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 14px;
+  transition: all 0.15s;
+}
+
+.popup-close-x:hover {
+  background: #DCEAFB;
+  color: #1765C0;
+}

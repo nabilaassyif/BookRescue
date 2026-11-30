@@ -37,7 +37,7 @@ $errors   = [];
 $success  = '';
 $editMode = isset($_GET['edit']) && $_GET['edit'] === '1';
 
-if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['simpan_profil'])) {
+if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST' && isset($_POST['simpan_profil'])) {
     $nama  = trim($_POST['nama']  ?? '');
     $email = trim($_POST['email'] ?? '');
     $quote = trim($_POST['quote'] ?? '');
@@ -189,7 +189,7 @@ try {
           <a href="#"><i class="fa-solid fa-gear"></i><span>Pengaturan</span></a>
           <a href="#"><i class="fa-solid fa-circle-question"></i><span>Bantuan</span></a>
           <a href="#"><i class="fa-solid fa-heart"></i><span>Favorit</span></a>
-          <a href="../index.php" class="logout"><i class="fa-solid fa-right-from-bracket"></i><span>Keluar</span></a>
+          <a href="logout.php" class="logout"><i class="fa-solid fa-right-from-bracket"></i><span>Keluar</span></a>
         </nav>
       </div>
     </main>

@@ -1,0 +1,370 @@
+/* ============================================================
+   BookRescue — Detail Buku (Beli Buku Satuan) Stylesheet
+   ============================================================ */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background-color: #F6FAFF;
+  color: #1B2A41;
+  min-height: 100vh;
+}
+
+.page {
+  flex: 1;
+  min-width: 0;
+  padding: 32px 36px 60px;
+  background: #F6FAFF;
+}
+
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #2F80ED;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  margin-bottom: 20px;
+  transition: color 0.15s;
+}
+
+.back-link:hover {
+  color: #1E63C9;
+  text-decoration: underline;
+}
+
+.product-layout {
+  display: flex;
+  gap: 36px;
+  background: #ffffff;
+  border-radius: 20px;
+  padding: 36px;
+  border: 1.5px solid #E2E9F8;
+  box-shadow: 0 4px 20px rgba(30, 99, 201, 0.06);
+  max-width: 950px;
+}
+
+/* Cover Column */
+.cover-column {
+  width: 260px;
+  flex-shrink: 0;
+}
+
+.book-cover {
+  width: 100%;
+  aspect-ratio: 2/3;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #f0f4f9;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+  border: 1px solid #E2E9F8;
+}
+
+.book-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Details Column */
+.details-column {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.book-heading {
+  margin-bottom: 16px;
+}
+
+.book-heading h2 {
+  font-family: 'Nunito', sans-serif;
+  font-size: 26px;
+  font-weight: 800;
+  color: #1765C0;
+  margin: 0 0 6px;
+  line-height: 1.25;
+}
+
+.book-heading .author {
+  font-size: 14px;
+  color: #7C8BA1;
+  margin: 0;
+  font-weight: 500;
+}
+
+.price-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.price-row .price {
+  font-size: 24px;
+  font-weight: 800;
+  color: #1765C0;
+}
+
+.availability {
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  background: #DFF8ED;
+  color: #00965C;
+  border: 1px solid #A3E9C8;
+}
+
+.availability.sold {
+  background: #FEECEB;
+  color: #D9383A;
+  border-color: #FDC4C2;
+}
+
+.rating-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.stars {
+  color: #F59E0B;
+  font-size: 14px;
+  display: flex;
+  gap: 2px;
+}
+
+.muted-star {
+  color: #CBD5E1;
+}
+
+.rating-text {
+  font-size: 13px;
+  font-weight: 600;
+  color: #596780;
+}
+
+.tags {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+}
+
+.tag {
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  background: #F0F6FF;
+  color: #1E63C9;
+  border: 1px solid #DCEAFB;
+}
+
+.tag.condition {
+  background: #EAF3FF;
+  color: #2F80ED;
+}
+
+.description {
+  margin-bottom: 28px;
+  border-top: 1px solid #E2E9F8;
+  padding-top: 20px;
+}
+
+.description h3 {
+  font-family: 'Nunito', sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  color: #1B2A41;
+  margin: 0 0 10px;
+}
+
+.description p {
+  font-size: 14px;
+  line-height: 1.6;
+  color: #596780;
+  margin: 0;
+}
+
+/* Seller Card */
+.seller-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px;
+  background: #F8FBFF;
+  border-radius: 14px;
+  border: 1.5px solid #E2E9F8;
+  margin-bottom: 28px;
+}
+
+.seller-avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #2F80ED;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+.seller-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.seller-info strong {
+  display: block;
+  font-size: 14px;
+  font-weight: 700;
+  color: #1B2A41;
+}
+
+.seller-info span {
+  display: block;
+  font-size: 12px;
+  color: #7C8BA1;
+  margin-top: 2px;
+}
+
+.chat-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: #ffffff;
+  border: 1.5px solid #2F80ED;
+  color: #2F80ED;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: all 0.15s;
+  flex-shrink: 0;
+}
+
+.chat-button:hover {
+  background: #2F80ED;
+  color: #ffffff;
+}
+
+/* Action Row */
+.action-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: auto;
+  flex-wrap: wrap;
+}
+
+.save-button {
+  flex: 1;
+  min-width: 140px;
+  height: 48px;
+  border-radius: 999px;
+  background: #ffffff;
+  border: 1.5px solid #2F80ED;
+  color: #2F80ED;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: all 0.15s;
+}
+
+.save-button:hover,
+.save-button.is-saved {
+  background: #EAF3FF;
+}
+
+.buy-button {
+  flex: 1.5;
+  min-width: 180px;
+  height: 48px;
+  border-radius: 999px;
+  background: #2F80ED;
+  border: 1.5px solid #2F80ED;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 800;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 14px rgba(47, 128, 237, 0.35);
+  transition: all 0.2s;
+  cursor: pointer;
+}
+
+.buy-button:hover {
+  background: #1E63C9;
+  box-shadow: 0 6px 18px rgba(30, 99, 201, 0.45);
+  transform: translateY(-1px);
+}
+
+.save-alert {
+  width: 100%;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: #DFF8ED;
+  color: #00965C;
+  font-size: 13px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid #A3E9C8;
+}
+
+/* Responsive */
+@media (max-width: 800px) {
+  .product-layout {
+    flex-direction: column;
+    padding: 24px;
+    gap: 24px;
+  }
+  .cover-column {
+    width: 180px;
+    margin: 0 auto;
+  }
+}
+
+@media (max-width: 600px) {
+  .page {
+    padding: 16px 14px 40px;
+  }
+  .product-layout {
+    padding: 18px;
+  }
+  .book-heading h2 {
+    font-size: 22px;
+  }
+  .action-row {
+    flex-direction: column;
+  }
+  .save-button,
+  .buy-button {
+    width: 100%;
+  }
+}

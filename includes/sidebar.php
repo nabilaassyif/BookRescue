@@ -42,32 +42,39 @@ function render_sidebar(string $active = ''): void
         ['key' => 'forum',     'href' => $root . 'pages/forum.php',             'icon' => 'fa-regular fa-comments',    'label' => 'Forum'],
         ['key' => 'jualbeli',  'href' => $root . 'pages/beli-buku.php',         'icon' => 'fa-solid fa-tag',           'label' => 'Jual / Beli'],
         ['key' => 'inbox',     'href' => $root . 'pages/inbox.php',             'icon' => 'fa-regular fa-bell',        'label' => 'Notifications', 'badge' => $unread],
+        ['key' => 'transaksi', 'href' => $root . 'pages/riwayat-transaksi.php', 'icon' => 'fa-solid fa-clock-rotate-left', 'label' => 'Transaksi'],
+        ['key' => 'profil',    'href' => $root . 'pages/profile.php',           'icon' => 'fa-regular fa-user',        'label' => 'Profil', 'mobile_only' => true],
     ];
     $bottom = [
-        ['key' => 'transaksi', 'href' => $root . 'pages/riwayat-transaksi.php','icon' => 'fa-solid fa-clock-rotate-left','label' => 'Transaksi'],
-        ['key' => 'settings',  'href' => '#',                                   'icon' => 'fa-solid fa-gear',           'label' => 'Settings'],
+        ['key' => 'profil', 'href' => $root . 'pages/profile.php', 'icon' => 'fa-solid fa-user-gear', 'label' => 'Pengaturan Profil'],
     ];
     ?>
-    <aside class="sidebar">
+    <aside class="sidebar" id="appSidebar">
       <div class="brand-row">
-        <a class="brand" href="<?= e($root) ?>index.php">
+        <a class="brand" href="<?= e($root) ?>pages/home.php">
           <img src="<?= e($root) ?>img/kucing.webp" alt="BookRescue">
           <span>BookRescue</span>
         </a>
-        <button class="menu-toggle" type="button" aria-label="Buka menu"><i class="fa-solid fa-bars"></i></button>
+        <button class="menu-toggle" type="button" aria-label="Buka menu" onclick="document.getElementById('appSidebar').classList.toggle('expanded');">
+          <i class="fa-solid fa-bars"></i>
+        </button>
       </div>
 
-      <div class="sidebar-search"><i class="fa-solid fa-magnifying-glass"></i><span>Search</span></div>
+      <a class="sidebar-search" href="<?= e($root) ?>pages/beli-buku.php" style="text-decoration:none;">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <span>Cari buku...</span>
+      </a>
 
       <nav class="nav-list">
         <?php foreach ($nav as $item): ?>
+          <?php $extraClass = !empty($item['mobile_only']) ? ' mobile-nav-only' : ''; ?>
           <?php if (!empty($item['badge'])): ?>
-          <a class="nav-link notifications<?= $active === $item['key'] ? ' active' : '' ?>" href="<?= e($item['href']) ?>">
+          <a class="nav-link notifications<?= $active === $item['key'] ? ' active' : '' ?><?= $extraClass ?>" href="<?= e($item['href']) ?>">
             <span class="nav-label"><i class="<?= e($item['icon']) ?>"></i><span><?= e($item['label']) ?></span></span>
             <span class="notification-count" id="notificationCount"><?= (int)$item['badge'] ?></span>
           </a>
           <?php else: ?>
-          <a class="nav-link<?= $active === $item['key'] ? ' active' : '' ?>" href="<?= e($item['href']) ?>">
+          <a class="nav-link<?= $active === $item['key'] ? ' active' : '' ?><?= $extraClass ?>" href="<?= e($item['href']) ?>">
             <i class="<?= e($item['icon']) ?>"></i><span><?= e($item['label']) ?></span>
           </a>
           <?php endif; ?>
@@ -84,8 +91,11 @@ function render_sidebar(string $active = ''): void
         <?php endforeach; ?>
       </nav>
 
-      <a class="profile-card" href="<?= e($root) ?>pages/profile.php">
-        <div class="profile-avatar"><i class="fa-solid fa-user"></i><span class="online-dot"></span></div>
+      <a class="profile-card<?= $active === 'profil' ? ' active' : '' ?>" href="<?= e($root) ?>pages/profile.php">
+        <div class="profile-avatar">
+          <i class="fa-solid fa-user"></i>
+          <span class="online-dot"></span>
+        </div>
         <div class="profile-info">
           <div class="profile-name"><?= e($user['nama']) ?></div>
           <div class="profile-email"><?= e($user['email']) ?></div>

@@ -1,0 +1,396 @@
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap');
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  min-height: 100vh;
+  font-family: 'Nunito', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  color: #1b2a41;
+  background-color: #f0f6ff;
+}
+
+/* Latar belakang layar penuh onboarding */
+.scene {
+  background-image: url(../img/bg.webp);
+  min-height: 100vh;
+  margin: 0;
+  padding: 24px 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+/* ---- Halaman Onboarding ---- */
+.branding {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.BookRescueText {
+  width: 360px;
+  max-width: 85vw;
+  height: auto;
+  display: block;
+}
+
+.BookRescueCat {
+  width: 260px;
+  max-width: 70vw;
+  height: auto;
+  display: block;
+  margin-top: 12px;
+}
+
+.signup {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 260px;
+  max-width: 85vw;
+  height: 48px;
+  margin: 0 auto;
+  border: none;
+  border-radius: 999px;
+  background-color: #2f80ed;
+  color: #ffffff;
+  font-size: 18px;
+  font-weight: 800;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(47, 128, 237, 0.35);
+  transition: all 0.2s ease;
+}
+
+.signup:hover {
+  background-color: #1e63c9;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(30, 99, 201, 0.45);
+}
+
+.askaccount {
+  margin: 12px 0 0;
+  text-align: center;
+  font-size: 13px;
+  color: #596780;
+  font-weight: 500;
+}
+
+.askaccount a {
+  color: #1765c0;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.askaccount a:hover {
+  text-decoration: underline;
+}
+
+/* ---- Card Signin / Signup ---- */
+.auth-wrapper {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px;
+  background-image: url(../img/bg.webp);
+  background-size: cover;
+  background-position: center;
+}
+
+.signupCard {
+  display: flex;
+  width: 860px;
+  max-width: 100%;
+  min-height: 520px;
+  border-radius: 20px;
+  background-color: #ffffff;
+  box-shadow: 0 16px 40px rgba(30, 99, 201, 0.15);
+  overflow: hidden;
+  border: 1px solid #dceafb;
+}
+
+.brandingPanel {
+  padding: 40px 32px;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #bed9ff 0%, #dceaff 60%, #e9f7f5 100%);
+  text-align: center;
+}
+
+.logoTextCard {
+  width: 180px;
+  max-width: 100%;
+  height: auto;
+  margin-bottom: 20px;
+}
+
+.logoCatCard {
+  width: 200px;
+  max-width: 100%;
+  height: auto;
+}
+
+.brandingPanel p {
+  color: #2166c5;
+  font-size: 14px;
+  font-weight: 600;
+  margin-top: 16px;
+  line-height: 1.4;
+}
+
+.formPanel {
+  flex: 1.25;
+  padding: 36px 40px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background: #ffffff;
+}
+
+.formPanel h1 {
+  font-family: 'Nunito', sans-serif;
+  font-size: 26px;
+  font-weight: 800;
+  color: #1765c0;
+  margin: 0 0 6px;
+}
+
+.formPanel .subheading {
+  color: #7c8ba1;
+  font-size: 13px;
+  margin-bottom: 20px;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+label {
+  font-family: 'Nunito', sans-serif;
+  color: #1e63c9;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+input[type="text"],
+input[type="tel"],
+input[type="email"],
+input[type="password"] {
+  border: 1.5px solid #c8dcf7;
+  border-radius: 10px;
+  font-size: 14px;
+  font-family: 'Nunito', sans-serif;
+  width: 100%;
+  padding: 10px 14px;
+  color: #1b2a41;
+  background: #fbfdff;
+  transition: all 0.2s;
+}
+
+input:focus {
+  outline: none;
+  border-color: #2f80ed;
+  box-shadow: 0 0 0 3px rgba(47, 128, 237, 0.15);
+  background: #ffffff;
+}
+
+.phoneRow {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+}
+
+.phoneRow .field {
+  flex: 1;
+  min-width: 0;
+}
+
+.sendCode {
+  padding: 0 16px;
+  height: 42px;
+  border: none;
+  border-radius: 10px;
+  background-color: #dceafb;
+  color: #1765c0;
+  font-family: 'Nunito', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: all 0.15s;
+}
+
+.sendCode:hover {
+  background-color: #c5dcfa;
+  color: #0f4c9c;
+}
+
+/* Kotak OTP */
+.inputCode {
+  display: flex;
+  gap: 10px;
+  margin-top: 4px;
+  justify-content: flex-start;
+}
+
+.inputCode input {
+  width: 44px;
+  height: 48px;
+  padding: 0;
+  text-align: center;
+  font-size: 20px;
+  font-weight: 800;
+  border: 1.5px solid #c8dcf7;
+  border-radius: 10px;
+  color: #1765c0;
+  background: #fbfdff;
+}
+
+.inputCode input:focus {
+  border-color: #2f80ed;
+  background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(47, 128, 237, 0.2);
+}
+
+.verificationSection {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.verificationLabel {
+  font-family: 'Nunito', sans-serif;
+  color: #1e63c9;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.verifyLine,
+.switch-text {
+  font-family: 'Nunito', sans-serif;
+  font-size: 12px;
+  color: #7c8ba1;
+  margin: 4px 0 0;
+}
+
+.verifyLine a,
+.switch-text a,
+.link-button {
+  color: #1765c0;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.verifyLine a:hover,
+.switch-text a:hover {
+  text-decoration: underline;
+}
+
+.primary-button {
+  padding: 12px;
+  border: none;
+  border-radius: 999px;
+  background-color: #2f80ed;
+  color: #ffffff;
+  font-family: 'Nunito', sans-serif;
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
+  margin-top: 10px;
+  box-shadow: 0 4px 12px rgba(47, 128, 237, 0.3);
+  transition: all 0.2s;
+}
+
+.primary-button:hover {
+  background-color: #1e63c9;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(30, 99, 201, 0.4);
+}
+
+.guest-button {
+  padding: 10px;
+  border: 1.5px solid #dceafb;
+  border-radius: 999px;
+  background-color: #f6faff;
+  color: #1e63c9;
+  font-family: 'Nunito', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  text-align: center;
+  text-decoration: none;
+  display: block;
+  margin-top: 6px;
+  transition: all 0.15s;
+}
+
+.guest-button:hover {
+  background-color: #dceafb;
+  border-color: #2f80ed;
+}
+
+.alert-box {
+  padding: 10px 14px;
+  border-radius: 10px;
+  font-size: 12px;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.alert-danger {
+  background-color: #fee2e2;
+  border: 1px solid #fca5a5;
+  color: #991b1b;
+}
+
+.alert-success {
+  background-color: #dcfce7;
+  border: 1px solid #86efac;
+  color: #166534;
+}
+
+@media (max-width: 768px) {
+  .signupCard {
+    flex-direction: column;
+    min-height: auto;
+  }
+  .brandingPanel {
+    padding: 28px 20px;
+  }
+  .logoCatCard {
+    width: 140px;
+  }
+  .formPanel {
+    padding: 28px 20px;
+  }
+  .inputCode input {
+    width: 38px;
+    height: 42px;
+    font-size: 17px;
+  }
+}
