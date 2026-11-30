@@ -2,11 +2,218 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8">
-  <meta http-equiv="refresh" content="0; url=forum-chat.php">
-  <title>Mengarahkan ke Chat Forum...</title>
-  <script>window.location.href = "forum-chat.php";</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chat — BookRescue</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="../sidebar.css">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: "Inter", system-ui, sans-serif; background: #F6FAFF; color: #14233f; }
+
+    .chat-shell {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      min-height: 100vh;
+    }
+
+    .chat-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 16px 20px;
+      background: #fff;
+      border-bottom: 1px solid #e5ecf7;
+      flex-shrink: 0;
+    }
+    .chat-back {
+      color: #2F80ED;
+      font-size: 16px;
+      text-decoration: none;
+      padding: 4px 8px 4px 0;
+    }
+    .chat-avatar {
+      width: 38px; height: 38px; border-radius: 50%;
+      background: #DCEAFB; color: #2F80ED;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 14px; font-weight: 700; flex-shrink: 0;
+    }
+    .chat-title { font-size: 14px; font-weight: 700; }
+    .chat-subtitle { font-size: 11px; color: #7C8BA1; }
+
+    .chat-messages {
+      flex: 1;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      overflow-y: auto;
+    }
+
+    .msg { display: flex; gap: 10px; max-width: 70%; }
+    .msg.sent { align-self: flex-end; flex-direction: row-reverse; }
+
+    .msg-avatar {
+      width: 30px; height: 30px; border-radius: 50%;
+      background: #DCEAFB; color: #2F80ED;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 11px; font-weight: 700; flex-shrink: 0; align-self: flex-end;
+    }
+    .msg-bubble {
+      padding: 10px 14px;
+      border-radius: 14px;
+      font-size: 13px;
+      line-height: 1.45;
+    }
+    .msg.recv .msg-bubble { background: #fff; border: 1px solid #e5ecf7; border-bottom-left-radius: 4px; }
+    .msg.sent .msg-bubble { background: #2F80ED; color: #fff; border-bottom-right-radius: 4px; }
+    .msg-time { font-size: 10px; color: #9fb0d3; align-self: flex-end; padding-bottom: 2px; }
+
+    .chat-input-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 20px;
+      background: #fff;
+      border-top: 1px solid #e5ecf7;
+      flex-shrink: 0;
+    }
+    .chat-input {
+      flex: 1; height: 38px; border: 1px solid #e0e6ef; border-radius: 999px;
+      padding: 0 16px; font-family: inherit; font-size: 13px; outline: none;
+      background: #F6FAFF;
+    }
+    .chat-input:focus { border-color: #2F80ED; }
+    .chat-send {
+      width: 38px; height: 38px; border-radius: 50%; background: #2F80ED; color: #fff;
+      border: none; cursor: pointer; display: flex; align-items: center; justify-content: center;
+      font-size: 14px; transition: background 0.15s;
+    }
+    .chat-send:hover { background: #1E63C9; }
+  </style>
 </head>
 <body>
-  <p>Mengarahkan ke <a href="forum-chat.php">Chat Forum</a>...</p>
+  <div class="app-shell">
+
+    <aside class="sidebar">
+      <div class="brand-row">
+        <a class="brand" href="../Onboarding - clar/index.html">
+          <img src="../img/kucing.webp" alt="BookRescue">
+          <span>BookRescue</span>
+        </a>
+        <button class="menu-toggle" type="button" aria-label="Buka menu">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+
+      <div class="sidebar-search">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <span>Search</span>
+      </div>
+
+      <nav class="nav-list">
+        <a class="nav-link" href="../Home - clar/home.html"><i class="fa-solid fa-house"></i><span>Home</span></a>
+        <a class="nav-link active" href="../Daftar Forum - ilen/forum.html"><i class="fa-regular fa-comments"></i><span>Forum</span></a>
+        <a class="nav-link" href="../Beli Buku - cath/beli-buku.html"><i class="fa-solid fa-tag"></i><span>Jual / Beli</span></a>
+        <a class="nav-link notifications" href="../Inbox - nabila/inbox.html">
+          <span class="nav-label"><i class="fa-regular fa-bell"></i><span>Notifications</span></span>
+          <span class="notification-count">12</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-spacer"></div>
+      <nav class="bottom-nav">
+        <a class="nav-link" href="#"><i class="fa-regular fa-circle-question"></i><span>Support</span></a>
+        <a class="nav-link" href="#"><i class="fa-solid fa-gear"></i><span>Settings</span></a>
+      </nav>
+
+      <a class="profile-card" href="../Profil - vania/profile.html">
+        <div class="profile-avatar"><i class="fa-solid fa-user"></i><span class="online-dot"></span></div>
+        <div class="profile-info">
+          <div class="profile-name">Anonymous</div>
+          <div class="profile-email">anonymous@gmail.com</div>
+        </div>
+        <i class="fa-solid fa-chevron-right profile-menu" style="font-size:11px;"></i>
+      </a>
+    </aside>
+
+    <div class="chat-shell">
+      <div class="chat-header">
+        <a class="chat-back" href="../Buku Satuan - cath/beli-bukusatuan.html" aria-label="Kembali">
+          <i class="fa-solid fa-arrow-left"></i>
+        </a>
+        <div class="chat-avatar">DP</div>
+        <div>
+          <div class="chat-title">Dinda Pratiwi</div>
+          <div class="chat-subtitle">Penjual · Serial Bumi</div>
+        </div>
+      </div>
+
+      <div class="chat-messages" id="messages">
+
+        <div class="msg recv">
+          <div class="msg-avatar">DP</div>
+          <div class="msg-bubble">Halo, buku Serial Bumi masih tersedia kak!</div>
+          <span class="msg-time">09:00</span>
+        </div>
+
+        <div class="msg sent">
+          <div class="msg-avatar"><i class="fa-solid fa-user" style="font-size:12px;"></i></div>
+          <div class="msg-bubble">Halo, kondisinya bagaimana kak?</div>
+          <span class="msg-time">09:02</span>
+        </div>
+
+        <div class="msg recv">
+          <div class="msg-avatar">DP</div>
+          <div class="msg-bubble">Kondisi masih bagus, hanya ada sedikit lipatan di sudut cover. Isi buku mulus semua.</div>
+          <span class="msg-time">09:03</span>
+        </div>
+
+        <div class="msg sent">
+          <div class="msg-avatar"><i class="fa-solid fa-user" style="font-size:12px;"></i></div>
+          <div class="msg-bubble">Oke, bisa COD di area mana kak?</div>
+          <span class="msg-time">09:05</span>
+        </div>
+
+      </div>
+
+      <div class="chat-input-row">
+        <input class="chat-input" type="text" id="chatInput" placeholder="Tulis pesan..." aria-label="Tulis pesan">
+        <button class="chat-send" id="sendBtn" aria-label="Kirim">
+          <i class="fa-solid fa-paper-plane"></i>
+        </button>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    const input = document.getElementById('chatInput');
+    const sendBtn = document.getElementById('sendBtn');
+    const messages = document.getElementById('messages');
+
+    function sendMessage() {
+      const text = input.value.trim();
+      if (!text) return;
+      const now = new Date();
+      const time = now.getHours().toString().padStart(2,'0') + ':' + now.getMinutes().toString().padStart(2,'0');
+      const msg = document.createElement('div');
+      msg.className = 'msg sent';
+      msg.innerHTML = `
+        <div class="msg-avatar"><i class="fa-solid fa-user" style="font-size:12px;"></i></div>
+        <div class="msg-bubble">${text.replace(/</g,'&lt;')}</div>
+        <span class="msg-time">${time}</span>
+      `;
+      messages.appendChild(msg);
+      input.value = '';
+      messages.scrollTop = messages.scrollHeight;
+    }
+
+    sendBtn.addEventListener('click', sendMessage);
+    input.addEventListener('keydown', e => { if (e.key === 'Enter') sendMessage(); });
+  </script>
 </body>
 </html>

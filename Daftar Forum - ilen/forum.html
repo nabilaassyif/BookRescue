@@ -7,18 +7,18 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="../sidebar.css">
   <link rel="stylesheet" href="forum.css">
 </head>
 <body>
-  <div class="frame">
+  <div class="app-shell">
 
-    <div class="app-shell">
     <aside class="sidebar">
       <div class="brand-row">
-        <div class="brand">
-          <img src="img/kucing.png" alt="BookRescue">
+        <a class="brand" href="../Onboarding - clar/index.html">
+          <img src="../img/kucing.webp" alt="BookRescue">
           <span>BookRescue</span>
-        </div>
+        </a>
         <button class="menu-toggle" type="button" aria-label="Buka menu">
           <i class="fa-solid fa-bars"></i>
         </button>
@@ -30,10 +30,10 @@
       </div>
 
       <nav class="nav-list">
-        <a class="nav-link" href="#"><i class="fa-solid fa-house"></i><span>Home</span></a>
-        <a class="nav-link" href="#"><i class="fa-regular fa-comments"></i><span>Forum</span></a>
-        <a class="nav-link" href="beli-buku.html"><i class="fa-solid fa-tag"></i><span>Jual / Beli</span></a>
-        <a class="nav-link notifications active" href="#">
+        <a class="nav-link" href="../Home - clar/home.html"><i class="fa-solid fa-house"></i><span>Home</span></a>
+        <a class="nav-link active" href="forum.html"><i class="fa-regular fa-comments"></i><span>Forum</span></a>
+        <a class="nav-link" href="../Beli Buku - cath/beli-buku.html"><i class="fa-solid fa-tag"></i><span>Jual / Beli</span></a>
+        <a class="nav-link notifications" href="../Inbox - nabila/inbox.html">
           <span class="nav-label"><i class="fa-regular fa-bell"></i><span>Notifications</span></span>
           <span class="notification-count">12</span>
         </a>
@@ -45,14 +45,14 @@
         <a class="nav-link" href="#"><i class="fa-solid fa-gear"></i><span>Settings</span></a>
       </nav>
 
-      <div class="profile-card">
+      <a class="profile-card" href="../Profil - vania/profile.html">
         <div class="profile-avatar"><i class="fa-solid fa-user"></i><span class="online-dot"></span></div>
         <div class="profile-info">
           <div class="profile-name">Anonymous</div>
           <div class="profile-email">anonymous@gmail.com</div>
         </div>
-        <button class="profile-menu" type="button" aria-label="Menu profil"><i class="fa-solid fa-ellipsis-vertical"></i></button>
-      </div>
+        <i class="fa-solid fa-chevron-right profile-menu" style="font-size:11px;"></i>
+      </a>
     </aside>
 
     <main class="main">
@@ -73,7 +73,7 @@
 
       <section class="thread-list">
 
-        <a href="#" class="thread">
+        <a href="../Chat Forum - nabila/forum-chat.html" class="thread">
           <div class="thread-icon blue"><i class="fa-solid fa-user-group"></i></div>
           <div class="thread-text">
             <h3>Buku Kuliah Teknik</h3>
@@ -85,7 +85,7 @@
           </div>
         </a>
 
-        <a href="#" class="thread">
+        <a href="../Chat Forum - nabila/forum-chat.html" class="thread">
           <div class="thread-icon orange"><i class="fa-solid fa-book-bookmark"></i></div>
           <div class="thread-text">
             <h3>Cari Buku SMA</h3>
@@ -96,7 +96,7 @@
           </div>
         </a>
 
-        <a href="#" class="thread">
+        <a href="../Chat Forum - nabila/forum-chat.html" class="thread">
           <div class="thread-icon yellow"><i class="fa-regular fa-star"></i></div>
           <div class="thread-text">
             <h3>Resensi dan Rekomendasi</h3>
@@ -108,7 +108,7 @@
           </div>
         </a>
 
-        <a href="#" class="thread">
+        <a href="../Chat Forum - nabila/forum-chat.html" class="thread">
           <div class="thread-icon purple"><i class="fa-solid fa-tag"></i></div>
           <div class="thread-text">
             <h3>Info Bazar Buku</h3>
@@ -124,3 +124,4 @@
   </div>
 </body>
 </html>
+

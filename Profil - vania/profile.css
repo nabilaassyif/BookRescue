@@ -1,140 +1,27 @@
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
+/* ================================================
+   Profil — konten utama saja; sidebar dari ../sidebar.css
+   ================================================ */
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
 
 :root {
   --blue: #2f80ed;
   --blue-text: #1f63c9;
   --blue-soft: #dfeafa;
   --navy: #14233f;
-  --muted: #9fb0d3; 
+  --muted: #9fb0d3;
   --border: #c9cfd8;
 }
 
 body {
   font-family: "Inter", system-ui, sans-serif;
-  background: linear-gradient(180deg, #f1f7ff 0%, #ffffff 100%);
+  background: #F6FAFF;
   color: var(--navy);
   min-height: 100vh;
-  padding: 12px;
 }
 
 a { text-decoration: none; color: inherit; }
-
-button {
-  font-family: inherit;
-  cursor: pointer;
-  border: none;
-  background: none;
-}
-
-.app-shell {
-  display: flex;
-  width: 100%;
-  min-height: 100vh;
-  align-items: stretch;
-}
-
-.sidebar {
-  width: 304px;
-  min-width: 304px;
-  height: 100vh;
-  position: sticky;
-  top: 0;
-  flex-shrink: 0;
-  padding: 28px 17px 40px;
-  background: #e4efff;
-  display: flex;
-  flex-direction: column;
-}
-
-.brand-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 7px 3px 31px;
-}
-.brand {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  color: #2874df;
-  font-size: 24px;
-  font-weight: 700;
-  white-space: nowrap;
-}
-.brand img { width: 40px; height: 32px; object-fit: contain; }
-.menu-toggle { color: #2874df; font-size: 22px; padding: 4px; }
-
-.sidebar-search {
-  height: 51px;
-  flex-shrink: 0;
-  margin-bottom: 30px;
-  padding: 0 16px;
-  display: flex;
-  align-items: center;
-  gap: 15px;
-  background: #fff;
-  border-radius: 9px;
-  color: #1765d1;
-  font-size: 15px;
-  font-weight: 600;
-}
-.sidebar-search i { font-size: 17px; }
-
-.nav-list { display: flex; flex-direction: column; gap: 8px; }
-.nav-link {
-  height: 43px;
-  flex-shrink: 0;
-  display: flex;
-  align-items: center;
-  gap: 17px;
-  padding: 0 16px;
-  color: #1765d1;
-  font-size: 16px;
-  font-weight: 600;
-  border: 1px solid transparent;
-  border-radius: 22px;
-  transition: background 0.2s;
-}
-.nav-link:hover { background: rgba(255, 255, 255, 0.6); }
-.nav-link i { width: 20px; text-align: center; font-size: 18px; }
-.nav-link.notifications { justify-content: space-between; }
-.nav-label { display: flex; align-items: center; gap: 17px; }
-.notification-count {
-  min-width: 29px; height: 22px;
-  display: flex; align-items: center; justify-content: center;
-  border-radius: 4px; background: #1855a5; color: #fff; font-size: 12px;
-}
-
-.sidebar-spacer { flex: 1; min-height: 25px; }
-.bottom-nav { display: flex; flex-direction: column; gap: 8px; margin-bottom: 27px; }
-
-.profile-card {
-  min-height: 88px;
-  flex-shrink: 0;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 14px 13px;
-  background: #fff;
-  border-radius: 8px;
-}
-.profile-avatar {
-  width: 40px; height: 40px; position: relative; flex-shrink: 0;
-  display: flex; align-items: center; justify-content: center;
-  border-radius: 50%; background: #777; color: #dedede; font-size: 20px;
-}
-.online-dot {
-  width: 9px; height: 9px; position: absolute; top: 0; right: 0;
-  border: 2px solid #fff; border-radius: 50%; background: #6cff92;
-}
-.profile-info { flex: 1; min-width: 0; }
-.profile-name { margin-bottom: 7px; color: #1765d1; font-size: 16px; font-weight: 700; }
-.profile-email { color: #7a8ba6; font-size: 12px; white-space: nowrap; }
-.profile-menu { color: #7185a5; padding: 5px; }
+button { font-family: inherit; cursor: pointer; border: none; background: none; }
 
 .main {
   flex: 1;
@@ -278,16 +165,6 @@ button {
 .menu a.logout i { color: #c4262e; }
 
 @media (max-width: 900px) {
-  .app-shell { flex-direction: column; }
-
-  .sidebar {
-    width: 100%;
-    min-width: 0;
-    margin: 0 0 20px;
-    position: static;
-    height: auto;
-  }
-
 .main { 
 max-width: 100%;
 padding: 10px 6px 30px; }

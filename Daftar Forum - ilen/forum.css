@@ -1,144 +1,26 @@
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
+/* ================================================
+   Forum — konten utama saja; sidebar dari ../sidebar.css
+   ================================================ */
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
 
 :root {
   --blue: #2f80ed;
   --blue-dark: #1e5fc4;
   --blue-text: #1f63c9;
   --blue-soft: #dfeafa;
-  --blue-sidebar: #e3eefb;
   --navy: #14233f;
 }
 
 body {
   font-family: "Inter", system-ui, sans-serif;
-  background: #f1f7ff;
+  background: #F6FAFF;
   color: var(--navy);
   min-height: 100vh;
 }
 
-a {
-  text-decoration: none;
-  color: inherit;
-}
-
-button {
-  font-family: inherit;
-  cursor: pointer;
-  border: none;
-  background: none;
-}
-
-.frame {
-  display: flex;
-  min-height: 100vh;
-  padding: 12px;
-  background: linear-gradient(180deg, #f1f7ff 0%, #ffffff 100%);
-}
-
-.app-shell {
-  display: flex;
-  width: 100%;
-  min-height: 100vh;
-  align-items: stretch;
-}
-
-.sidebar {
-  width: 304px;
-  min-width: 304px;
-  height: 100vh;
-  position: sticky;
-  top: 0;
-  flex-shrink: 0;
-  padding: 28px 17px 40px;
-  background: #e4efff;
-  display: flex;
-  flex-direction: column;
-  box-sizing: border-box;
-}
-
-.brand-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 7px 3px 31px;
-}
-.brand {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  color: #2874df;
-  font-size: 24px;
-  font-weight: 700;
-  white-space: nowrap;
-}
-.brand img { width: 40px; height: 32px; object-fit: contain; }
-.menu-toggle {
-  border: 0; background: transparent; color: #2874df;
-  font-size: 22px; padding: 4px; cursor: pointer;
-}
-.sidebar-search {
-  height: 51px;
-  flex-shrink: 0;
-  margin-bottom: 30px;
-  padding: 0 16px;
-  display: flex;
-  align-items: center;
-  gap: 15px;
-  background: #fff;
-  border-radius: 9px;
-  color: #1765d1;
-  font-size: 15px;
-  font-weight: 600;
-}
-.sidebar-search i { font-size: 17px; }
-.nav-list { display: flex; flex-direction: column; gap: 8px; }
-.nav-link {
-  height: 43px;
-  flex-shrink: 0;
-  display: flex;
-  align-items: center;
-  gap: 17px;
-  padding: 0 16px;
-  color: #1765d1;
-  text-decoration: none;
-  font-size: 16px;
-  font-weight: 600;
-  border: 1px solid transparent;
-  border-radius: 22px;
-}
-.nav-link i { width: 20px; text-align: center; font-size: 18px; }
-.nav-link.active { background: #fff; border-color: #2874df; }
-.nav-link.notifications { justify-content: space-between; }
-.nav-label { display: flex; align-items: center; gap: 17px; }
-.notification-count {
-  min-width: 29px; height: 22px; display: flex; align-items: center;
-  justify-content: center; border-radius: 4px; background: #1855a5;
-  color: #fff; font-size: 12px;
-}
-.sidebar-spacer { flex: 1; min-height: 25px; }
-.bottom-nav { display: flex; flex-direction: column; gap: 8px; margin-bottom: 27px; }
-.profile-card {
-  min-height: 88px; flex-shrink: 0; display: flex; align-items: center;
-  gap: 12px; padding: 14px 13px; background: #fff; border-radius: 8px;
-}
-.profile-avatar {
-  width: 40px; height: 40px; position: relative; flex-shrink: 0;
-  display: flex; align-items: center; justify-content: center;
-  border-radius: 50%; background: #777; color: #dedede; font-size: 20px;
-}
-.online-dot {
-  width: 9px; height: 9px; position: absolute; top: 0; right: 0;
-  border: 2px solid #fff; border-radius: 50%; background: #6cff92;
-}
-.profile-info { flex: 1; min-width: 0; }
-.profile-name { margin-bottom: 7px; color: #1765d1; font-size: 16px; font-weight: 700; }
-.profile-email { color: #7a8ba6; font-size: 12px; white-space: nowrap; }
-.profile-menu { border: 0; background: transparent; color: #7185a5; padding: 5px; cursor: pointer; }
-
+a { text-decoration: none; color: inherit; }
+button { font-family: inherit; cursor: pointer; border: none; background: none; }
 
 .main {
   flex: 1;
@@ -319,17 +201,6 @@ button {
 }
 
 @media (max-width: 900px) {
-  .frame {
-    flex-direction: column;
-  }
-
-  .sidebar {
-    width: 100%;
-    margin: 0 0 20px;
-    position: static;
-    height: auto;
-  }
-
   .main {
     max-width: 100%;
     padding: 10px 6px 30px;
