@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Detail Transaksi — BookRescue</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="../sidebar.css">
+  <link rel="stylesheet" href="riwayat-transaksi.css">
+  <style>
+    /* Detail-specific styles */
+    .detail-container {
+      max-width: 720px;
+      margin-top: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .detail-card-box {
+      background: #fff;
+      border: 1px solid #E6EDF6;
+      border-radius: 14px;
+      padding: 24px;
+    }
+
+    .detail-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 20px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid #E6EDF6;
+    }
+
+    .detail-order-id {
+      font-size: 15px;
+      font-weight: 700;
+      color: #1B2A41;
+      margin-bottom: 4px;
+    }
+
+    .detail-date {
+      font-size: 12px;
+      color: #7C8BA1;
+    }
+
+    /* Buku preview row */
+    .book-preview {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 16px 0;
+      border-bottom: 1px solid #E6EDF6;
+    }
+
+    .book-preview-cover {
+      width: 56px;
+      height: 76px;
+      border-radius: 6px;
+      overflow: hidden;
+      flex-shrink: 0;
+      background: #DCEAFB;
+    }
+
+    .book-preview-cover img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .book-preview-info { flex: 1; min-width: 0; }
+
+    .book-preview-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: #1B2A41;
+      margin-bottom: 4px;
+    }
+
+    .book-preview-author {
+      font-size: 12px;
+      color: #7C8BA1;
+      margin-bottom: 8px;
+    }
+
+    .book-preview-price {
+      font-size: 16px;
+      font-weight: 700;
+      color: #2F80ED;
+    }
+
+    /* Info grid */
+    .info-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px 24px;
+      margin-top: 20px;
+    }
+
+    .info-label {
+      font-size: 11px;
+      color: #7C8BA1;
+      margin-bottom: 4px;
+    }
+
+    .info-val {
+      font-size: 13px;
+      font-weight: 600;
+      color: #1B2A41;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Price breakdown */
+    .price-breakdown {
+      margin-top: 16px;
+      border-top: 1px dashed #E6EDF6;
+      padding-top: 16px;
+    }
+
+    .price-row-item {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      color: #7C8BA1;
+      margin-bottom: 8px;
+    }
+
+    .price-row-item.total {
+      font-size: 15px;
+      font-weight: 700;
+      color: #2F80ED;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid #E6EDF6;
+      margin-bottom: 0;
+    }
+
+    /* Seller */
+    .seller-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 16px;
+      background: #F6FAFF;
+      border-radius: 10px;
+      border: 1px solid #E6EDF6;
+    }
+
+    .seller-avatar-sm {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: #DCEAFB;
+      color: #2F80ED;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .seller-name { font-size: 13px; font-weight: 700; }
+    .seller-since { font-size: 11px; color: #7C8BA1; }
+
+    /* Action buttons */
+    .action-btn-row {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 20px;
+      background: #2F80ED;
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.2s;
+    }
+
+    .btn-primary:hover { background: #1E63C9; }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 20px;
+      background: #fff;
+      color: #2F80ED;
+      border: 1px solid #2F80ED;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.2s;
+    }
+
+    .btn-secondary:hover { background: #EAF3FF; }
+
+    @media (max-width: 600px) {
+      .info-grid { grid-template-columns: 1fr; }
+      .detail-card-header { flex-direction: column; gap: 10px; }
+      .action-btn-row { flex-direction: column; }
+      .btn-primary, .btn-secondary { justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+
+    <aside class="sidebar">
+      <div class="brand-row">
+        <a class="brand" href="../Onboarding - clar/index.html">
+          <img src="../img/kucing.webp" alt="BookRescue">
+          <span>BookRescue</span>
+        </a>
+        <button class="menu-toggle" type="button" aria-label="Buka menu">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+
+      <div class="sidebar-search">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <span>Search</span>
+      </div>
+
+      <nav class="nav-list">
+        <a class="nav-link" href="../Home - clar/home.html"><i class="fa-solid fa-house"></i><span>Home</span></a>
+        <a class="nav-link" href="../Daftar Forum - ilen/forum.html"><i class="fa-regular fa-comments"></i><span>Forum</span></a>
+        <a class="nav-link" href="../Beli Buku - cath/beli-buku.html"><i class="fa-solid fa-tag"></i><span>Jual / Beli</span></a>
+        <a class="nav-link notifications" href="../Inbox - nabila/inbox.html">
+          <span class="nav-label"><i class="fa-regular fa-bell"></i><span>Notifications</span></span>
+          <span class="notification-count">12</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-spacer"></div>
+      <nav class="bottom-nav">
+        <a class="nav-link" href="#"><i class="fa-regular fa-circle-question"></i><span>Support</span></a>
+        <a class="nav-link" href="#"><i class="fa-solid fa-gear"></i><span>Settings</span></a>
+      </nav>
+
+      <a class="profile-card" href="../Profil - vania/profile.html">
+        <div class="profile-avatar"><i class="fa-solid fa-user"></i><span class="online-dot"></span></div>
+        <div class="profile-info">
+          <div class="profile-name">Anonymous</div>
+          <div class="profile-email">anonymous@gmail.com</div>
+        </div>
+        <i class="fa-solid fa-chevron-right profile-menu" style="font-size:11px;"></i>
+      </a>
+    </aside>
+
+    <main class="page">
+      <div class="page-header">
+        <a class="back-btn" href="../Buku Satuan - cath/beli-bukusatuan.html" aria-label="Kembali">
+          <i class="fa-solid fa-arrow-left"></i>
+        </a>
+        <h1>Detail Transaksi</h1>
+      </div>
+
+      <div class="detail-container">
+
+        <!-- Card utama transaksi -->
+        <div class="detail-card-box">
+
+          <div class="detail-card-header">
+            <div>
+              <div class="detail-order-id">No. Transaksi #BR-TX00042</div>
+              <div class="detail-date">18 September 2025, pukul 09:12 WIB</div>
+            </div>
+            <span class="tx-status processing">
+              <i class="fa-regular fa-hourglass-half"></i> Diproses
+            </span>
+          </div>
+
+          <!-- Buku yang dibeli -->
+          <div class="book-preview">
+            <div class="book-preview-cover">
+              <img src="../img/sampulbukukbumi.webp" alt="Serial Bumi">
+            </div>
+            <div class="book-preview-info">
+              <div class="book-preview-title">Serial Bumi</div>
+              <div class="book-preview-author">Tere Liye</div>
+              <span class="tx-badge buy"><i class="fa-solid fa-cart-shopping"></i> Beli Buku</span>
+            </div>
+            <div class="book-preview-price">Rp 65.000</div>
+          </div>
+
+          <!-- Info pengiriman & pembayaran -->
+          <div class="info-grid">
+            <div>
+              <div class="info-label">Metode Pembayaran</div>
+              <div class="info-val"><i class="fa-regular fa-credit-card"></i> Transfer Bank</div>
+            </div>
+            <div>
+              <div class="info-label">Metode Pengiriman</div>
+              <div class="info-val"><i class="fa-solid fa-truck"></i> JNE Regular</div>
+            </div>
+            <div>
+              <div class="info-label">Nomor Resi</div>
+              <div class="info-val"><i class="fa-solid fa-barcode"></i> —</div>
+            </div>
+            <div>
+              <div class="info-label">Status Pesanan</div>
+              <div class="info-val"><i class="fa-regular fa-hourglass-half"></i> Diproses</div>
+            </div>
+          </div>
+
+          <!-- Rincian harga -->
+          <div class="price-breakdown">
+            <div class="price-row-item">
+              <span>Harga Buku</span>
+              <span>Rp 65.000</span>
+            </div>
+            <div class="price-row-item">
+              <span>Biaya Pengiriman</span>
+              <span>Rp 12.000</span>
+            </div>
+            <div class="price-row-item">
+              <span>Biaya Layanan &amp; Aplikasi</span>
+              <span>Rp 2.000</span>
+            </div>
+            <div class="price-row-item total">
+              <span>Total Pembayaran</span>
+              <span>Rp 79.000</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Info penjual -->
+        <div class="detail-card-box">
+          <div class="info-label" style="margin-bottom:12px;">Penjual</div>
+          <div class="seller-row">
+            <div class="seller-avatar-sm">DP</div>
+            <div>
+              <div class="seller-name">Dinda Pratiwi</div>
+              <div class="seller-since">Member sejak Jan 2024</div>
+            </div>
+            <a href="../Chat Forum - nabila/forum-chat.html" class="btn-secondary" style="margin-left:auto;">
+              <i class="fa-regular fa-comments"></i> Chat
+            </a>
+          </div>
+        </div>
+
+        <!-- Tombol aksi -->
+        <div class="action-btn-row">
+          <a href="riwayat-transaksi.html" class="btn-secondary">
+            <i class="fa-solid fa-arrow-left"></i> Kembali ke Riwayat
+          </a>
+          <a href="../Beli Buku - cath/beli-buku.html" class="btn-primary">
+            <i class="fa-solid fa-bag-shopping"></i> Belanja Buku Lain
+          </a>
+        </div>
+
+      </div>
+    </main>
+  </div>
+</body>
+</html>

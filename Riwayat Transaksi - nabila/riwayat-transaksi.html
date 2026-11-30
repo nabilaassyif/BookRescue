@@ -24,7 +24,10 @@
     .trx-card {
       display: flex; align-items: center; gap: 14px;
       padding: 14px 16px; background: #fff; border-radius: 10px; border: 1px solid #e5ecf7;
+      text-decoration: none; color: inherit; cursor: pointer;
+      transition: background 0.15s;
     }
+    .trx-card:hover { background: #EEF5FF; border-color: #c8dcf7; }
     .trx-cover {
       width: 48px; height: 60px; border-radius: 6px; overflow: hidden; flex-shrink: 0; background: #DCEAFB;
     }
@@ -99,7 +102,7 @@
 
       <div class="trx-list">
 
-        <div class="trx-card">
+        <a class="trx-card" href="detail-transaksi.html">
           <div class="trx-cover"><img src="../img/sampulbukubiologi.webp" alt="Biologi SMA 12"></div>
           <div class="trx-body">
             <div class="trx-title">Biologi SMA 12 (Kurikulum Merdeka)</div>
@@ -110,9 +113,9 @@
             </div>
           </div>
           <span class="trx-date">12 Sep 2025</span>
-        </div>
+        </a>
 
-        <div class="trx-card">
+        <a class="trx-card" href="detail-transaksi.html">
           <div class="trx-cover"><img src="../img/sampulbukukbumi.webp" alt="Serial Bumi"></div>
           <div class="trx-body">
             <div class="trx-title">Serial Bumi</div>
@@ -123,9 +126,9 @@
             </div>
           </div>
           <span class="trx-date">18 Sep 2025</span>
-        </div>
+        </a>
 
-        <div class="trx-card">
+        <a class="trx-card" href="detail-transaksi.html">
           <div class="trx-cover"><img src="../img/sampulbukulaskar.webp" alt="Laskar Pelangi"></div>
           <div class="trx-body">
             <div class="trx-title">Laskar Pelangi</div>
@@ -136,7 +139,7 @@
             </div>
           </div>
           <span class="trx-date">5 Sep 2025</span>
-        </div>
+        </a>
 
       </div>
     </main>
