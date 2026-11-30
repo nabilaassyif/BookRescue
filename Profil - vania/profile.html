@@ -3,48 +3,55 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Profil — BookRescue</title>
+  <title>Profile - BookRescue</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-  <link rel="stylesheet" href="../sidebar.css">
   <link rel="stylesheet" href="profile.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 </head>
 <body>
   <div class="app-shell">
-
-    <aside class="sidebar">
-      <div class="brand-row">
-        <a class="brand" href="../Onboarding - clar/index.html">
-          <img src="../img/kucing.webp" alt="BookRescue">
-          <span>BookRescue</span>
-        </a>
-        <button class="menu-toggle" type="button" aria-label="Buka menu"><i class="fa-solid fa-bars"></i></button>
+  <aside class="sidebar">
+    <div class="brand-row">
+      <div class="brand">
+        <img src="/img/kucing.png" alt="BookRescue">
+        <span>BookRescue</span>
       </div>
-      <div class="sidebar-search"><i class="fa-solid fa-magnifying-glass"></i><span>Search</span></div>
-      <nav class="nav-list">
-        <a class="nav-link" href="../Home - clar/home.html"><i class="fa-solid fa-house"></i><span>Home</span></a>
-        <a class="nav-link" href="../Daftar Forum - ilen/forum.html"><i class="fa-regular fa-comments"></i><span>Forum</span></a>
-        <a class="nav-link" href="../Beli Buku - cath/beli-buku.html"><i class="fa-solid fa-tag"></i><span>Jual / Beli</span></a>
-        <a class="nav-link notifications" href="../Inbox - nabila/inbox.html">
-          <span class="nav-label"><i class="fa-regular fa-bell"></i><span>Notifications</span></span>
-          <span class="notification-count">12</span>
-        </a>
-      </nav>
-      <div class="sidebar-spacer"></div>
-      <nav class="bottom-nav">
-        <a class="nav-link" href="#"><i class="fa-regular fa-circle-question"></i><span>Support</span></a>
-        <a class="nav-link" href="#"><i class="fa-solid fa-gear"></i><span>Settings</span></a>
-      </nav>
-      <a class="profile-card" href="../Profil - vania/profile.html">
-        <div class="profile-avatar"><i class="fa-solid fa-user"></i><span class="online-dot"></span></div>
-        <div class="profile-info">
-          <div class="profile-name">Anonymous</div>
-          <div class="profile-email">anonymous@gmail.com</div>
-        </div>
-        <i class="fa-solid fa-chevron-right profile-menu" style="font-size:11px;"></i>
+      <button class="menu-toggle" type="button" aria-label="Buka menu">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+    </div>
+
+    <div class="sidebar-search">
+      <i class="fa-solid fa-magnifying-glass"></i>
+      <span>Search</span>
+    </div>
+
+    <nav class="nav-list">
+      <a class="nav-link" href="#"><i class="fa-solid fa-house"></i><span>Home</span></a>
+      <a class="nav-link" href="/Forum/forum.html"><i class="fa-regular fa-comments"></i><span>Forum</span></a>
+      <a class="nav-link" href="/JualBuku/jual-buku.html"><i class="fa-solid fa-tag"></i><span>Jual / Beli</span></a>
+      <a class="nav-link notifications" href="/Notifikasi/index.html">
+        <span class="nav-label"><i class="fa-regular fa-bell"></i><span>Notifications</span></span>
+        <span class="notification-count">12</span>
       </a>
-    </aside>
+    </nav>
+
+    <div class="sidebar-spacer"></div>
+    <nav class="bottom-nav">
+      <a class="nav-link" href="#"><i class="fa-regular fa-circle-question"></i><span>Support</span></a>
+      <a class="nav-link" href="#"><i class="fa-solid fa-gear"></i><span>Settings</span></a>
+    </nav>
+
+    <div class="profile-card">
+      <div class="profile-avatar"><i class="fa-solid fa-user"></i><span class="online-dot"></span></div>
+      <div class="profile-info">
+        <div class="profile-name">Anonymous</div>
+        <div class="profile-email">anonymous@gmail.com</div>
+      </div>
+      <button class="profile-menu" type="button" aria-label="Menu profil"><i class="fa-solid fa-ellipsis-vertical"></i></button>
+    </div>
+  </aside>
 
     <main class="main">
       <div class="page-header">
@@ -56,9 +63,9 @@
         <div class="hero-avatar"><i class="fa-solid fa-user"></i></div>
         <div class="hero-info">
           <h2>Anonymous</h2>
-          <p class="hero-email">anonymous@gmail.com</p>
+          <p class="hero-email">anonymus@gmail.com</p>
           <span class="hero-badge">Penyelamat Buku</span>
-          <p class="hero-quote">"Buku adalah teman hidupku, mari biasakan diri dengan BookRescue!"</p>
+          <p class="hero-quote">"Buku adalah teman hidupku, mari biasakan diri dengan BookResue!"</p>
         </div>
         <button class="edit-btn" type="button"><i class="fa-solid fa-pencil"></i><span>Edit Profil</span></button>
       </div>
@@ -73,6 +80,7 @@
       <div class="info-grid">
         <div class="card account">
           <h3>Informasi Akun</h3>
+
           <div class="info-row">
             <div class="info-label"><i class="fa-solid fa-user"></i><span>Nama</span></div>
             <div class="info-value">Anonymous</div>
@@ -85,6 +93,7 @@
             <div class="info-label"><i class="fa-regular fa-calendar"></i><span>Bergabung sejak</span></div>
             <div class="info-value">6 September 2025</div>
           </div>
+
           <div class="about">
             <div class="info-label"><i class="fa-solid fa-circle-info"></i><span>About Me</span></div>
             <p>"Manusia yang hobi berbagi buku, menemukan cerita baru, dan menyebarkan manfaat lewat setiap bacaan. Karena satu buku bisa jadi awal dari banyak pengetahuan &lt;3"</p>
@@ -92,8 +101,8 @@
         </div>
 
         <nav class="card menu">
-          <a href="../Riwayat Transaksi - nabila/riwayat-transaksi.html"><i class="fa-solid fa-clock-rotate-left"></i><span>Riwayat Transaksi</span></a>
-          <a href="../Jual Buku - ilen/jual-buku.html"><i class="fa-solid fa-tag"></i><span>Daftar Jual</span></a>
+          <a href="#"><i class="fa-solid fa-clock-rotate-left"></i><span>Riwayat Transaksi</span></a>
+          <a href="jual-buku.html"><i class="fa-solid fa-tag"></i><span>Daftar Jual</span></a>
           <a href="#"><i class="fa-solid fa-gear"></i><span>Pengaturan</span></a>
           <a href="#"><i class="fa-solid fa-circle-question"></i><span>Bantuan</span></a>
           <a href="#"><i class="fa-solid fa-heart"></i><span>Favorit</span></a>

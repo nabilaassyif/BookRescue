@@ -1,0 +1,37 @@
+/* Tambahan untuk versi PHP: tab & tombol berupa tautan, form diskusi baru, pesan status */
+a.tab { display: flex; align-items: center; justify-content: center; }
+a.add-btn { display: flex; align-items: center; justify-content: center; }
+.search-forum { margin-bottom: 18px; }
+
+.empty-list { padding: 24px 0; text-align: center; font-size: 12px; color: #6b7280; }
+
+.alert { margin-bottom: 14px; padding: 10px 14px; border-radius: 8px; font-size: 12px; font-weight: 500; }
+.alert ul { padding-left: 16px; }
+.alert-success { background: #e3f6ec; color: #11703c; border: 1px solid #b7e4cb; }
+.alert-error   { background: #fdeaea; color: #a4231b; border: 1px solid #f3c1be; }
+
+.new-thread {
+  display: flex; flex-direction: column; gap: 6px;
+  background: #fff; border: 1px solid #e3e8f0; border-radius: 10px;
+  padding: 16px; margin-bottom: 18px;
+}
+.new-thread > label { font-size: 12px; font-weight: 600; margin-top: 6px; }
+.new-thread input[type="text"], .new-thread textarea {
+  border: 1px solid #d5dbe6; border-radius: 8px; padding: 8px 10px;
+  font-family: inherit; font-size: 12px; color: var(--navy); outline: none; resize: vertical;
+}
+.new-thread input[type="text"]:focus, .new-thread textarea:focus {
+  border-color: var(--blue); box-shadow: 0 0 0 3px rgba(47,128,237,.15);
+}
+.icon-picker { display: flex; gap: 10px; }
+.icon-picker input { position: absolute; opacity: 0; pointer-events: none; }
+.icon-picker label { position: relative; cursor: pointer; }
+.icon-picker .thread-icon { border: 2px solid transparent; }
+.icon-picker input:checked + .thread-icon { border-color: var(--blue); }
+.btn-primary {
+  align-self: flex-start; margin-top: 10px; padding: 9px 22px; border-radius: 999px;
+  background: var(--blue); color: #fff; font-size: 12px; font-weight: 600;
+}
+.btn-primary:hover { background: var(--blue-dark); }
+
+.app-shell { padding: 0; }

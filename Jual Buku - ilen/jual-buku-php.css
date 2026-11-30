@@ -1,0 +1,23 @@
+/* Tambahan untuk versi PHP (pesan status, tab berupa tautan, pratinjau foto) */
+a.tab {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.alert {
+  margin: 0 30px 16px;
+  padding: 12px 16px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 500;
+}
+.alert ul { padding-left: 18px; }
+.alert-success { background: #e3f6ec; color: #11703c; border: 1px solid #b7e4cb; }
+.alert-error   { background: #fdeaea; color: #a4231b; border: 1px solid #f3c1be; }
+
+.photo { background-size: cover; background-position: center; overflow: hidden; }
+.photo.has-photo { border-style: solid; }
+.photo.has-photo > i, .photo.has-photo > span { display: none; }
+
+.field input[type="text"] { font-family: inherit; }
